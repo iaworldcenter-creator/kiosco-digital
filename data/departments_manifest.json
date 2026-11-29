@@ -1,5 +1,5 @@
 {
-  "version": "202611282025_s1322",
+  "version": "202611282214_s1322",
   "total_products": 17635,
   "total_departments": 67,
   "departments": {
@@ -192,7 +192,7 @@
       "name": "19. No-Breaks & Sistemas UPS",
       "icon": "fa-car-battery",
       "order": 19,
-      "count": 531,
+      "count": 533,
       "parts": [
         "no_breaks_ups_p1.json",
         "no_breaks_ups_p2.json"
@@ -274,7 +274,7 @@
       "name": "27. Diademas & Headsets Gamer",
       "icon": "fa-headphones",
       "order": 27,
-      "count": 554,
+      "count": 555,
       "parts": [
         "diademas_headsets_p1.json",
         "diademas_headsets_p2.json"
@@ -285,7 +285,7 @@
       "name": "28. Bocinas, Barras de Sonido & Bafles",
       "icon": "fa-volume-high",
       "order": 28,
-      "count": 277,
+      "count": 278,
       "parts": [
         "bocinas_sonido_p1.json"
       ]
@@ -305,7 +305,7 @@
       "name": "30. Cámaras Web & Videoconferencia",
       "icon": "fa-camera",
       "order": 30,
-      "count": 72,
+      "count": 74,
       "parts": [
         "webcams_videoconferencia_p1.json"
       ]
@@ -325,7 +325,7 @@
       "name": "32. Cámaras de Seguridad (IP, Bala, Domo)",
       "icon": "fa-video",
       "order": 32,
-      "count": 539,
+      "count": 640,
       "parts": [
         "camaras_seguridad_cctv_p1.json",
         "camaras_seguridad_cctv_p2.json"
@@ -336,7 +336,7 @@
       "name": "33. Grabadores de Video DVR & NVR",
       "icon": "fa-compact-disc",
       "order": 33,
-      "count": 137,
+      "count": 187,
       "parts": [
         "grabadores_dvr_nvr_p1.json"
       ]
@@ -346,7 +346,7 @@
       "name": "34. Control de Acceso, Asistencia & Biometría",
       "icon": "fa-fingerprint",
       "order": 34,
-      "count": 129,
+      "count": 144,
       "parts": [
         "control_acceso_biometricos_p1.json"
       ]
@@ -356,7 +356,7 @@
       "name": "35. Alarmas, Sensores de Intrusión & Sirenas",
       "icon": "fa-shield-halved",
       "order": 35,
-      "count": 46,
+      "count": 47,
       "parts": [
         "alarmas_sensores_seguridad_p1.json"
       ]
@@ -366,7 +366,7 @@
       "name": "36. Conmutadores & Telefonía IP",
       "icon": "fa-phone",
       "order": 36,
-      "count": 39,
+      "count": 52,
       "parts": [
         "telefonia_conmutadores_p1.json"
       ]
@@ -387,7 +387,7 @@
       "name": "38. Routers Inalámbricos & Access Points WiFi",
       "icon": "fa-wifi",
       "order": 38,
-      "count": 386,
+      "count": 388,
       "parts": [
         "routers_access_points_p1.json",
         "routers_access_points_p2.json"
@@ -408,7 +408,7 @@
       "name": "40. Bobinas UTP, Patch Cords & Conectores RJ45",
       "icon": "fa-network-wired",
       "order": 40,
-      "count": 501,
+      "count": 505,
       "parts": [
         "cableado_estructurado_p1.json",
         "cableado_estructurado_p2.json"
@@ -429,7 +429,7 @@
       "name": "42. Racks de Telecomunicaciones & Gabinetes",
       "icon": "fa-server",
       "order": 42,
-      "count": 220,
+      "count": 222,
       "parts": [
         "racks_gabinetes_servidor_p1.json"
       ]
@@ -513,7 +513,7 @@
       "name": "50. Microsoft 365 & Suites de Oficina",
       "icon": "fa-file-lines",
       "order": 50,
-      "count": 301,
+      "count": 95,
       "parts": [
         "ofimatica_productividad_p1.json"
       ]
@@ -605,7 +605,7 @@
       "name": "59. Cables de Video, USB & Adaptadores",
       "icon": "fa-plug",
       "order": 59,
-      "count": 821,
+      "count": 831,
       "parts": [
         "cables_adaptadores_p1.json",
         "cables_adaptadores_p2.json",
@@ -617,7 +617,7 @@
       "name": "60. Mochilas, Fundas & Maletines para Laptop",
       "icon": "fa-briefcase",
       "order": 60,
-      "count": 253,
+      "count": 254,
       "parts": [
         "mochilas_fundas_maletines_p1.json"
       ]
@@ -688,7 +688,7 @@
       "name": "67. Accesorios de Cómputo & Misceláneos",
       "icon": "fa-boxes-stacked",
       "order": 67,
-      "count": 2338,
+      "count": 2339,
       "parts": [
         "accesorios_perifericos_p1.json",
         "accesorios_perifericos_p2.json",
