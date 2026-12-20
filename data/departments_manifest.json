@@ -1,6 +1,6 @@
 {
-  "version": "202611282214_s1322",
-  "total_products": 17635,
+  "version": "202612192048_s1325",
+  "total_products": 18379,
   "total_departments": 67,
   "departments": {
     "procesadores": {
@@ -8,7 +8,7 @@
       "name": "1. Procesadores (CPUs)",
       "icon": "fa-microchip",
       "order": 1,
-      "count": 100,
+      "count": 90,
       "parts": [
         "procesadores_p1.json"
       ]
@@ -18,7 +18,7 @@
       "name": "2. Tarjetas Madre (Motherboards)",
       "icon": "fa-chess-board",
       "order": 2,
-      "count": 108,
+      "count": 110,
       "parts": [
         "tarjetas_madre_p1.json"
       ]
@@ -28,7 +28,7 @@
       "name": "3. Memorias RAM PC (DIMM)",
       "icon": "fa-memory",
       "order": 3,
-      "count": 79,
+      "count": 80,
       "parts": [
         "memorias_ram_pc_p1.json"
       ]
@@ -38,7 +38,7 @@
       "name": "4. Gabinetes & Chasis Gamer",
       "icon": "fa-server",
       "order": 4,
-      "count": 251,
+      "count": 275,
       "parts": [
         "gabinetes_p1.json"
       ]
@@ -48,7 +48,7 @@
       "name": "5. Tarjetas de Video (GPUs)",
       "icon": "fa-vr-cardboard",
       "order": 5,
-      "count": 54,
+      "count": 53,
       "parts": [
         "tarjetas_video_p1.json"
       ]
@@ -58,7 +58,7 @@
       "name": "6. Sistemas de Enfriamiento Líquido & Aire",
       "icon": "fa-fan",
       "order": 6,
-      "count": 220,
+      "count": 238,
       "parts": [
         "enfriamiento_p1.json"
       ]
@@ -68,7 +68,7 @@
       "name": "7. Fuentes de Poder Certificadas",
       "icon": "fa-bolt",
       "order": 7,
-      "count": 87,
+      "count": 97,
       "parts": [
         "fuentes_energia_p1.json"
       ]
@@ -78,7 +78,7 @@
       "name": "8. Unidades SSD M.2 NVMe PCIe",
       "icon": "fa-hard-drive",
       "order": 8,
-      "count": 63,
+      "count": 68,
       "parts": [
         "ssds_m2_nvme_p1.json"
       ]
@@ -88,7 +88,7 @@
       "name": "9. Discos Duros Internos HDD",
       "icon": "fa-hard-drive",
       "order": 9,
-      "count": 176,
+      "count": 184,
       "parts": [
         "discos_duros_hdd_internos_p1.json"
       ]
@@ -98,7 +98,7 @@
       "name": "10. Monitores & Pantallas PC",
       "icon": "fa-desktop",
       "order": 10,
-      "count": 661,
+      "count": 678,
       "parts": [
         "monitores_pantallas_p1.json",
         "monitores_pantallas_p2.json",
@@ -110,7 +110,7 @@
       "name": "11. Teclados Mecánicos & Oficina",
       "icon": "fa-keyboard",
       "order": 11,
-      "count": 220,
+      "count": 219,
       "parts": [
         "teclados_p1.json"
       ]
@@ -120,7 +120,7 @@
       "name": "12. Ratones & Mouse Gamer",
       "icon": "fa-mouse",
       "order": 12,
-      "count": 388,
+      "count": 386,
       "parts": [
         "ratones_mouse_p1.json",
         "ratones_mouse_p2.json"
@@ -141,7 +141,7 @@
       "name": "14. Laptops & Computadoras Portátiles",
       "icon": "fa-laptop",
       "order": 14,
-      "count": 318,
+      "count": 323,
       "parts": [
         "laptops_portatiles_p1.json",
         "laptops_portatiles_p2.json"
@@ -152,7 +152,7 @@
       "name": "15. Mini PCs Ultracompactas & NUCs",
       "icon": "fa-cube",
       "order": 15,
-      "count": 109,
+      "count": 110,
       "parts": [
         "mini_pcs_nuc_p1.json"
       ]
@@ -162,7 +162,7 @@
       "name": "16. Computadoras de Escritorio & Gaming PCs",
       "icon": "fa-computer",
       "order": 16,
-      "count": 184,
+      "count": 182,
       "parts": [
         "computadoras_ensambladas_p1.json"
       ]
@@ -182,7 +182,7 @@
       "name": "18. Servidores Torre & Rack Enterprise",
       "icon": "fa-server",
       "order": 18,
-      "count": 105,
+      "count": 103,
       "parts": [
         "servidores_enterprise_p1.json"
       ]
@@ -192,7 +192,7 @@
       "name": "19. No-Breaks & Sistemas UPS",
       "icon": "fa-car-battery",
       "order": 19,
-      "count": 533,
+      "count": 534,
       "parts": [
         "no_breaks_ups_p1.json",
         "no_breaks_ups_p2.json"
@@ -203,7 +203,7 @@
       "name": "20. Reguladores de Voltaje & Supresores",
       "icon": "fa-bolt",
       "order": 20,
-      "count": 160,
+      "count": 162,
       "parts": [
         "reguladores_voltaje_p1.json"
       ]
@@ -213,7 +213,7 @@
       "name": "21. Cargadores, Baterías & Power Banks",
       "icon": "fa-plug-circle-bolt",
       "order": 21,
-      "count": 516,
+      "count": 520,
       "parts": [
         "cargadores_baterias_powerbanks_p1.json",
         "cargadores_baterias_powerbanks_p2.json"
@@ -224,7 +224,7 @@
       "name": "22. Unidades & Discos Externos (SSD & HDD)",
       "icon": "fa-hard-drive",
       "order": 22,
-      "count": 63,
+      "count": 65,
       "parts": [
         "discos_duros_externos_p1.json"
       ]
@@ -234,7 +234,7 @@
       "name": "23. Tarjetas de Memoria MicroSD & SD",
       "icon": "fa-sd-card",
       "order": 23,
-      "count": 94,
+      "count": 99,
       "parts": [
         "tarjetas_microsd_p1.json"
       ]
@@ -244,7 +244,7 @@
       "name": "24. Memorias USB Flash & Pendrives",
       "icon": "fa-usb",
       "order": 24,
-      "count": 166,
+      "count": 174,
       "parts": [
         "memorias_usb_pendrives_p1.json"
       ]
@@ -254,7 +254,7 @@
       "name": "25. Memorias RAM para Laptop (SODIMM)",
       "icon": "fa-laptop",
       "order": 25,
-      "count": 36,
+      "count": 35,
       "parts": [
         "memorias_ram_laptop_p1.json"
       ]
@@ -264,7 +264,7 @@
       "name": "26. Memorias RAM para Servidor (ECC)",
       "icon": "fa-server",
       "order": 26,
-      "count": 35,
+      "count": 34,
       "parts": [
         "memorias_ram_servidor_p1.json"
       ]
@@ -274,7 +274,7 @@
       "name": "27. Diademas & Headsets Gamer",
       "icon": "fa-headphones",
       "order": 27,
-      "count": 555,
+      "count": 544,
       "parts": [
         "diademas_headsets_p1.json",
         "diademas_headsets_p2.json"
@@ -285,7 +285,7 @@
       "name": "28. Bocinas, Barras de Sonido & Bafles",
       "icon": "fa-volume-high",
       "order": 28,
-      "count": 278,
+      "count": 296,
       "parts": [
         "bocinas_sonido_p1.json"
       ]
@@ -305,7 +305,7 @@
       "name": "30. Cámaras Web & Videoconferencia",
       "icon": "fa-camera",
       "order": 30,
-      "count": 74,
+      "count": 75,
       "parts": [
         "webcams_videoconferencia_p1.json"
       ]
@@ -315,7 +315,7 @@
       "name": "31. Proyectores de Video & Pantallas Murales",
       "icon": "fa-video",
       "order": 31,
-      "count": 207,
+      "count": 209,
       "parts": [
         "proyectores_presentacion_p1.json"
       ]
@@ -336,7 +336,7 @@
       "name": "33. Grabadores de Video DVR & NVR",
       "icon": "fa-compact-disc",
       "order": 33,
-      "count": 187,
+      "count": 186,
       "parts": [
         "grabadores_dvr_nvr_p1.json"
       ]
@@ -346,7 +346,7 @@
       "name": "34. Control de Acceso, Asistencia & Biometría",
       "icon": "fa-fingerprint",
       "order": 34,
-      "count": 144,
+      "count": 145,
       "parts": [
         "control_acceso_biometricos_p1.json"
       ]
@@ -376,7 +376,7 @@
       "name": "37. Switches Ethernet & PoE+",
       "icon": "fa-network-wired",
       "order": 37,
-      "count": 461,
+      "count": 465,
       "parts": [
         "switches_red_p1.json",
         "switches_red_p2.json"
@@ -387,7 +387,7 @@
       "name": "38. Routers Inalámbricos & Access Points WiFi",
       "icon": "fa-wifi",
       "order": 38,
-      "count": 388,
+      "count": 384,
       "parts": [
         "routers_access_points_p1.json",
         "routers_access_points_p2.json"
@@ -398,7 +398,7 @@
       "name": "39. Antenas de Largo Alcance & Radioenlaces",
       "icon": "fa-satellite-dish",
       "order": 39,
-      "count": 79,
+      "count": 80,
       "parts": [
         "antenas_radioenlaces_p1.json"
       ]
@@ -408,7 +408,7 @@
       "name": "40. Bobinas UTP, Patch Cords & Conectores RJ45",
       "icon": "fa-network-wired",
       "order": 40,
-      "count": 505,
+      "count": 525,
       "parts": [
         "cableado_estructurado_p1.json",
         "cableado_estructurado_p2.json"
@@ -419,7 +419,7 @@
       "name": "41. Módulos Transceivers SFP & Fibra Óptica",
       "icon": "fa-network-wired",
       "order": 41,
-      "count": 72,
+      "count": 89,
       "parts": [
         "fibra_optica_transceivers_p1.json"
       ]
@@ -429,7 +429,7 @@
       "name": "42. Racks de Telecomunicaciones & Gabinetes",
       "icon": "fa-server",
       "order": 42,
-      "count": 222,
+      "count": 238,
       "parts": [
         "racks_gabinetes_servidor_p1.json"
       ]
@@ -439,7 +439,7 @@
       "name": "43. Impresoras de Inyección & Multifuncionales",
       "icon": "fa-print",
       "order": 43,
-      "count": 283,
+      "count": 261,
       "parts": [
         "impresoras_multifuncionales_p1.json",
         "impresoras_multifuncionales_p2.json"
@@ -450,7 +450,7 @@
       "name": "44. Tóners para Impresoras Láser",
       "icon": "fa-cubes",
       "order": 44,
-      "count": 1028,
+      "count": 1004,
       "parts": [
         "toners_laser_p1.json",
         "toners_laser_p2.json",
@@ -462,7 +462,7 @@
       "name": "45. Tintas Originales & Cartuchos",
       "icon": "fa-droplet",
       "order": 45,
-      "count": 710,
+      "count": 712,
       "parts": [
         "tintas_cartuchos_p1.json",
         "tintas_cartuchos_p2.json"
@@ -483,7 +483,7 @@
       "name": "47. Cintas Ribbon, Etiquetas & Papel Térmico",
       "icon": "fa-tags",
       "order": 47,
-      "count": 357,
+      "count": 356,
       "parts": [
         "etiquetas_ribbons_p1.json"
       ]
@@ -493,7 +493,7 @@
       "name": "48. Escáneres de Documentos & Cama Plana",
       "icon": "fa-scanner",
       "order": 48,
-      "count": 107,
+      "count": 108,
       "parts": [
         "escaneres_digitalizadores_p1.json"
       ]
@@ -553,7 +553,7 @@
       "name": "54. Sistemas de Punto de Venta (POS)",
       "icon": "fa-barcode",
       "order": 54,
-      "count": 699,
+      "count": 708,
       "parts": [
         "punto_de_venta_p1.json",
         "punto_de_venta_p2.json",
@@ -565,7 +565,7 @@
       "name": "55. Teléfonos Celulares & Smartphones",
       "icon": "fa-mobile-screen-button",
       "order": 55,
-      "count": 112,
+      "count": 111,
       "parts": [
         "smartphones_celulares_p1.json"
       ]
@@ -575,7 +575,7 @@
       "name": "56. Tablets & iPads",
       "icon": "fa-tablet-screen-button",
       "order": 56,
-      "count": 100,
+      "count": 110,
       "parts": [
         "tablets_ipads_p1.json"
       ]
@@ -595,7 +595,7 @@
       "name": "58. Aire Comprimido, Espumas & Limpieza",
       "icon": "fa-spray-can-sparkles",
       "order": 58,
-      "count": 122,
+      "count": 124,
       "parts": [
         "limpieza_mantenimiento_p1.json"
       ]
@@ -605,11 +605,13 @@
       "name": "59. Cables de Video, USB & Adaptadores",
       "icon": "fa-plug",
       "order": 59,
-      "count": 831,
+      "count": 1090,
       "parts": [
         "cables_adaptadores_p1.json",
         "cables_adaptadores_p2.json",
-        "cables_adaptadores_p3.json"
+        "cables_adaptadores_p3.json",
+        "cables_adaptadores_p4.json",
+        "cables_adaptadores_p5.json"
       ]
     },
     "mochilas_fundas_maletines": {
@@ -617,7 +619,7 @@
       "name": "60. Mochilas, Fundas & Maletines para Laptop",
       "icon": "fa-briefcase",
       "order": 60,
-      "count": 254,
+      "count": 251,
       "parts": [
         "mochilas_fundas_maletines_p1.json"
       ]
@@ -627,7 +629,7 @@
       "name": "61. Soportes Articulados & Bases para Monitor",
       "icon": "fa-tv",
       "order": 61,
-      "count": 329,
+      "count": 410,
       "parts": [
         "soportes_ergonomia_p1.json",
         "soportes_ergonomia_p2.json"
@@ -638,7 +640,7 @@
       "name": "62. Hubs USB-C & Docking Stations",
       "icon": "fa-layer-group",
       "order": 62,
-      "count": 120,
+      "count": 153,
       "parts": [
         "hubs_docks_estaciones_p1.json"
       ]
@@ -648,7 +650,7 @@
       "name": "63. Herramientas de Red & Ensamble Técnico",
       "icon": "fa-wrench",
       "order": 63,
-      "count": 45,
+      "count": 46,
       "parts": [
         "herramientas_servicio_tecnico_p1.json"
       ]
@@ -658,7 +660,7 @@
       "name": "64. Candados de Seguridad Kensington",
       "icon": "fa-lock",
       "order": 64,
-      "count": 57,
+      "count": 60,
       "parts": [
         "candados_seguridad_laptop_p1.json"
       ]
@@ -688,7 +690,7 @@
       "name": "67. Accesorios de Cómputo & Misceláneos",
       "icon": "fa-boxes-stacked",
       "order": 67,
-      "count": 2339,
+      "count": 2576,
       "parts": [
         "accesorios_perifericos_p1.json",
         "accesorios_perifericos_p2.json",
@@ -696,7 +698,9 @@
         "accesorios_perifericos_p4.json",
         "accesorios_perifericos_p5.json",
         "accesorios_perifericos_p6.json",
-        "accesorios_perifericos_p7.json"
+        "accesorios_perifericos_p7.json",
+        "accesorios_perifericos_p8.json",
+        "accesorios_perifericos_p9.json"
       ]
     }
   }
