@@ -161,9 +161,10 @@
         if (indexLoadPromise) return indexLoadPromise;
         indexLoadPromise = (async () => {
         try {
+            const qs = (typeof window !== "undefined" && window.location && window.location.protocol !== "file:") ? "?v=20261230_145" : "";
             const [searchRes, outletRes] = await Promise.all([
-                fetch(basePath + "inventario_maestro_buscador.json").catch(() => null),
-                fetch(basePath + "liquidaciones_outlet.json").catch(() => null)
+                fetch(basePath + "inventario_maestro_buscador.json" + qs).catch(() => null),
+                fetch(basePath + "liquidaciones_outlet.json" + qs).catch(() => null)
             ]);
 
             if (searchRes && searchRes.ok) {
