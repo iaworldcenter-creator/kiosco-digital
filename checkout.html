@@ -377,7 +377,6 @@
             </optgroup>
             <optgroup label="🛡️ Paquetería Blindada / Asegurada (Compras > $2,000 MXN)">
               <option value="180" id="opt-paqueteria">Paquetería Asegurada con Firma Obligatoria de Recibido ($180.00 MXN) [Compras > $2,000]</option>
-              <option value="0">Retiro Directo en Mostrador Pedro Moreno 501 A ($0.00 MXN - Gratis)</option>
             </optgroup>
           </select>
           <div id="shipping-warning-box" class="p-3 bg-amber-950/60 border border-amber-500/50 rounded-xl text-[11px] text-amber-200 leading-relaxed font-mono flex items-start gap-2">
@@ -739,7 +738,7 @@
   
 
   <!-- SCRIPT OFICIAL DE CHECKOUT DINÁMICO & PERSISTENCIA CRM -->
-  <script src="js/shared-cart-whatsapp.js?v=20261229_ship1"></script>
+  <script src="js/shared-cart-whatsapp.js?v=20261229_adv3"></script>
   <script>
     let currentPaymentMethod = 'tarjeta';
     let currentDeliveryMethod = 'domicilio';
@@ -1081,13 +1080,14 @@
 
       if (!isPickup && zoneSelect) {
         const manualVal = parseFloat(zoneSelect.value);
-        if (isManualChange && !isNaN(manualVal)) {
-          shipping = manualVal;
-        } else if (!isManualChange) {
-          if (subtotalBase >= 2000 && !calc.isFreeShipping) {
+        const allowManualZmg = !calc.isHeavy && calc.uberEstimate && calc.uberEstimate.isLocalZMG && subtotalBase < 2000;
+        if (isManualChange && allowManualZmg && !isNaN(manualVal) && manualVal >= 35) {
+          shipping = Math.max(manualVal, calc.cost || 35);
+        } else {
+          if (subtotalBase >= 2000 || (calc.uberEstimate && !calc.uberEstimate.isLocalZMG)) {
             zoneSelect.value = "180";
-            if (shipping < 180) shipping = calc.cost;
           }
+          shipping = Math.max(calc.cost || 35, 35);
         }
       }
       if (subtotalBase === 0 || isPickup) {

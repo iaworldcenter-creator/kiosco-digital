@@ -538,22 +538,57 @@
         }
     }
 
+    function resolveTrustedCatalogPrice(item) {
+        if (!item) return 0;
+        const rawSku = String(item.sku || item.id || item.s || "").trim();
+        const cleanRaw = rawSku.replace(/^[AB]-/i, "").toUpperCase();
+        const pools = [
+            typeof window !== "undefined" ? window.searchCatalog : null,
+            typeof window !== "undefined" ? window.VectecSearchCatalog : null,
+            typeof window !== "undefined" ? window.CT_CATALOG_DATA : null,
+            typeof window !== "undefined" ? window.CT_CATALOG_DATA_INITIAL : null,
+            typeof window !== "undefined" ? window.boutiqueProducts : null
+        ];
+        if (cleanRaw) {
+            for (const src of pools) {
+                if (!Array.isArray(src)) continue;
+                const hit = src.find(cand => {
+                    if (!cand) return false;
+                    const cs = String(cand.sku || cand.s || cand.id || "").trim().replace(/^[AB]-/i, "").toUpperCase();
+                    return cs && cs === cleanRaw;
+                });
+                if (hit) {
+                    const tp = parseCleanPrice(hit.p !== undefined ? hit.p : (hit.precio !== undefined ? hit.precio : hit.price));
+                    if (tp > 0) return tp;
+                }
+            }
+        }
+        return parseCleanPrice(item.unitPrice !== undefined ? item.unitPrice : (item.precio !== undefined ? item.precio : item.price));
+    }
+
     async function createMercadoPagoPreference(orderData) {
         const { items, customer, shipping, orderId, paymentMethod, discountFactor } = orderData;
-        const factor = (typeof discountFactor === "number" && discountFactor > 0 && discountFactor <= 1) ? discountFactor : 1.0;
+        const factor = 1.0;
 
-        // Sanitización y armado de artículos para Mercado Pago
-        const mpItems = (items || []).map((item, idx) => {
-            const rawPrice = parseCleanPrice(item.unitPrice || item.price || item.precio || 0) * factor;
-            const qty = parseInt(item.qty || item.quantity || 1);
-            return {
+        // Sanitización y armado estricto de artículos para Mercado Pago (sin permitir $0 ni negativos)
+        const mpItems = [];
+        for (let idx = 0; idx < (items || []).length; idx++) {
+            const item = items[idx];
+            const rawPrice = resolveTrustedCatalogPrice(item) * factor;
+            const qty = parseInt(item.qty || item.quantity || 1, 10);
+            if (!Number.isFinite(rawPrice) || rawPrice <= 0 || !Number.isFinite(qty) || qty <= 0) {
+                console.warn("[MercadoPago Guard] Artículo inválido bloqueado:", item);
+                return null;
+            }
+            mpItems.push({
                 id: String(item.sku || `ITEM-${idx + 1}`),
                 title: String(item.name || item.nombre || item.title || "Artículo VECTEC").slice(0, 120),
-                quantity: qty > 0 ? qty : 1,
+                quantity: qty,
                 currency_id: "MXN",
-                unit_price: isNaN(rawPrice) || rawPrice <= 0 ? 10.00 : parseFloat(rawPrice.toFixed(2))
-            };
-        });
+                unit_price: parseFloat(rawPrice.toFixed(2))
+            });
+        }
+        if (mpItems.length === 0) return null;
 
         // Cargo de envío en los items de la preferencia
         const shippingCost = parseFloat(shipping?.cost || 0);
@@ -830,13 +865,25 @@
             alert("⚠️ Por favor ingresa tu correo electrónico para confirmación.");
             return;
         }
-        if (!isPickup && (!street || !cp)) {
-            alert("⚠️ Para entrega a domicilio es obligatorio ingresar tu Domicilio Completo y Código Postal (5 dígitos).");
+        if (!isPickup && (!street || !/^\d{5}$/.test(cp))) {
+            alert("⚠️ Para entrega a domicilio es obligatorio ingresar tu Domicilio Completo y un Código Postal válido de 5 dígitos.");
             return;
         }
 
+        // CANDADO ADVERSARIAL: validar cantidades > 0 y precios reales antes de calcular envío/cobro
+        const sanitizedItems = [];
+        for (const item of items) {
+            const qtyRaw = parseInt(item.quantity || item.qty || 1, 10);
+            const priceTrusted = resolveTrustedCatalogPrice(item);
+            if (!Number.isFinite(qtyRaw) || qtyRaw <= 0 || !Number.isFinite(priceTrusted) || priceTrusted <= 0) {
+                alert(`⚠️ ACCIÓN BLOQUEADA: Artículo inválido o con precio/cantidad fuera de norma (${item.sku || item.id || 'SKU'}). Recarga el catálogo e intenta nuevamente.`);
+                return;
+            }
+            sanitizedItems.push(Object.assign({}, item, { qty: qtyRaw, quantity: qtyRaw, price: priceTrusted, precio: priceTrusted }));
+        }
+
         const pin = getOrGeneratePin();
-        const calc = calculateShippingDetails(items, { 
+        const calc = calculateShippingDetails(sanitizedItems, { 
             street, 
             colonia, 
             cp, 
@@ -845,11 +892,11 @@
             isPickup: isPickup 
         });
 
-        const totalPieces = items.reduce((sum, i) => sum + (parseInt(i.quantity || i.qty || 1) || 1), 0);
+        const totalPieces = sanitizedItems.reduce((sum, i) => sum + i.qty, 0);
         const discountFactor = 1.0;
 
         let subtotalBruto = 0;
-        const itemsBreakdown = items.map((item) => {
+        const itemsBreakdown = sanitizedItems.map((item) => {
             let rawSku = item.sku || item.id || "SKU";
             const isClaveB = rawSku.startsWith("B-") || item.prov === "B" || item.clave_proveedor === "B";
             const cleanSku = rawSku.startsWith("A-") || rawSku.startsWith("B-") 
@@ -857,9 +904,9 @@
                 : (isClaveB ? "B-" + rawSku : "A-" + rawSku);
             const clave = isClaveB ? "B" : "A";
             const name = item.nombre || item.name || item.title || "Artículo";
-            const qty = parseInt(item.quantity || item.qty || 1);
-            const price = parseCleanPrice(item.precio || item.price || 0);
-            const itemTotal = price * qty;
+            const qty = item.qty;
+            const price = item.price;
+            const itemTotal = parseFloat((price * qty).toFixed(2));
             subtotalBruto += itemTotal;
             return {
                 sku: cleanSku,
@@ -873,9 +920,9 @@
         });
 
         const discountMayoreo = 0;
-        const subtotal = Math.max(0, subtotalBruto);
-        const shippingCost = isPickup ? 0 : calc.cost;
-        const grandTotal = subtotal + shippingCost;
+        const subtotal = Math.max(0, parseFloat(subtotalBruto.toFixed(2)));
+        const shippingCost = isPickup ? 0 : Math.max(calc.cost || 35, 35);
+        const grandTotal = parseFloat((subtotal + shippingCost).toFixed(2));
         const orderId = "VT-" + Date.now().toString().slice(-6);
         const orderDate = new Date().toLocaleString("es-MX", { timeZone: "America/Mexico_City" });
 
