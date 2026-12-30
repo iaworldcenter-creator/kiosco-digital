@@ -257,7 +257,7 @@
     "id": "laptops_pcs",
     "name": "Laptops & Computadoras",
     "icon": "fa-laptop",
-    "badge": "Garantía 1 Año",
+    "badge": "Garantía Fabricante",
     "link": "https://iaworldcenter-creator.github.io/vectec/laptops/index.html",
     "products": [
       {

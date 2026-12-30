@@ -9,7 +9,7 @@
  * ARQUITECTURA DE 3 COLUMNAS:
  * 1. Columna Izquierda: Galería fotográfica HD interactiva, tira de miniaturas, conmutador de vistas, sellos de confianza y nota comercial Clave B.
  * 2. Columna Central: Información del producto, marca, valoraciones, tabla estructurada "Detalles del producto", viñetas "Acerca de este artículo" y descripción técnica amplia de Columna G.
- * 3. Columna Derecha (Buy Box): Precios comerciales (Oferta bold, Lista -25% tachado, Mayoreo), stock en Guadalajara, selector de cantidad, botones de compra ("+ Agregar al carrito", "Comprar ahora") y Módulo de Suscripción VIP para capturar Nombre y WhatsApp/Email con cupón del 5% de descuento inmediato (VECTEC-VIP0928).
+ * 3. Columna Derecha (Buy Box): Precio único neto en pesos mexicanos (MXN), stock en Guadalajara, selector de cantidad, botones de compra ("+ Agregar al carrito", "Comprar ahora") y enlace directo a mostrador.
  */
 
 (function () {
@@ -143,7 +143,7 @@
             specs.push({ label: "Interfaz / Conexión", value: iface });
         }
 
-        specs.push({ label: "Garantía Oficial", value: "1 Año directo en Pedro Moreno 501 A" });
+        specs.push({ label: "Garantía", value: "Directa con el fabricante" });
         specs.push({ label: "Estado del Producto", value: "100% Nuevo en empaque original sellado" });
 
         return specs;
@@ -156,7 +156,7 @@
                 "Componente de grado comercial verificado y garantizado por VECTEC Guadalajara.",
                 "Materiales de alta durabilidad con pruebas de laboratorio y rendimiento óptimo.",
                 "Soporte técnico directo y asesoría de instalación en mostrador Pedro Moreno 501 A.",
-                "Garantía oficial y factura electrónica con entrega inmediata en zona metropolitana."
+                "Garantía directa del fabricante y facturación electrónica con entrega inmediata en zona metropolitana."
             ];
         }
 
@@ -202,58 +202,10 @@
         input.value = val;
     };
 
-    // Manejador de formulario de suscripción VIP y cupones de descuento
+    // Manejador de contacto rápido en mostrador (sin cupones ni descuentos promocionales)
     window.modalSubmitLead = function (sku) {
-        const nameInput = document.getElementById("modalVipName");
-        const contactInput = document.getElementById("modalVipContact");
         const container = document.getElementById("modalVipFormContainer");
-
-        if (!nameInput || !contactInput || !container) return;
-
-        const name = nameInput.value.trim();
-        const contact = contactInput.value.trim();
-
-        if (!name || !contact) {
-            alert("Por favor ingresa tu nombre y WhatsApp o correo electrónico para enviarte tu cupón.");
-            return;
-        }
-
-        // Guardar lead en localStorage del ecosistema
-        try {
-            const leads = JSON.parse(localStorage.getItem("vectec_vip_leads") || "[]");
-            const leadData = {
-                sku: sku,
-                nombre: name,
-                contacto: contact,
-                fecha: new Date().toISOString(),
-                origen: window.location.pathname
-            };
-            leads.push(leadData);
-            localStorage.setItem("vectec_vip_leads", JSON.stringify(leads));
-            localStorage.setItem("user_profile_name", name);
-            localStorage.setItem("user_profile_contact", contact);
-        } catch (e) {
-            console.warn("[CRM] Guardado local de lead:", e);
-        }
-
-        const couponCode = "VECTEC-VIP0928";
-        container.innerHTML = `
-            <div class="p-3 bg-emerald-950/70 border border-emerald-500/60 rounded-xl text-center space-y-2 animate-fade-in">
-                <div class="flex items-center justify-center gap-1.5 text-emerald-400 text-xs font-bold font-mono">
-                    <i class="fa-solid fa-circle-check text-sm"></i> ¡Suscripción confirmada, ${escapeHtml(name)}!
-                </div>
-                <p class="text-[11px] text-slate-300">Usa tu cupón para obtener un <strong>5% de descuento adicional</strong>:</p>
-                <div class="flex items-center justify-center gap-2">
-                    <span class="px-3 py-1 bg-slate-900 border-2 border-dashed border-emerald-400 text-emerald-300 font-mono font-black text-xs rounded-lg select-all">
-                        ${couponCode}
-                    </span>
-                    <button type="button" onclick="navigator.clipboard.writeText('${couponCode}'); alert('✓ Cupón copiado al portapapeles');" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold cursor-pointer">
-                        Copiar
-                    </button>
-                </div>
-                <span class="block text-[9.5px] text-slate-400 font-mono">Válido en compras en Pedro Moreno 501 A o mostrador en línea.</span>
-            </div>
-        `;
+        if (container) container.remove();
     };
 
     window.openProductDetailModal = async function (skuOrItem) {
@@ -685,38 +637,6 @@
                             </button>
                         </div>
                     `}
-
-                    <!-- MÓDULO DE SUSCRIPCIÓN VIP Y PROMOCIONES (LEAD GEN) -->
-                    <div id="modalVipFormContainer" class="bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-3.5 space-y-2.5 mt-2 shadow-lg">
-                        <div class="flex items-center gap-1.5 text-amber-400 text-xs font-bold font-mono uppercase tracking-wider">
-                            <i class="fa-solid fa-gift text-sm"></i>
-                            <span>Club VIP & Descuentos</span>
-                        </div>
-                        <p class="text-[10.5px] text-slate-300 leading-tight">
-                            Déjanos tus datos y obtén un <strong>5% de descuento adicional</strong> inmediato en mostrador:
-                        </p>
-                        <div class="space-y-2">
-                            <input 
-                                type="text" 
-                                id="modalVipName" 
-                                placeholder="Tu nombre completo" 
-                                class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 outline-none font-mono transition" 
-                            />
-                            <input 
-                                type="text" 
-                                id="modalVipContact" 
-                                placeholder="WhatsApp o Correo" 
-                                class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 outline-none font-mono transition" 
-                            />
-                            <button 
-                                type="button" 
-                                onclick="window.modalSubmitLead('${cleanSku}')" 
-                                class="w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-mono text-[11px] font-black py-2 rounded-lg transition active:scale-95 cursor-pointer uppercase tracking-wider shadow"
-                            >
-                                Suscribirme y Obtener Cupón
-                            </button>
-                        </div>
-                    </div>
 
                     <!-- Enlace directo a mostrador -->
                     <button 
