@@ -614,6 +614,7 @@
                             <span class="text-2xl font-black text-emerald-400">${formatPrice(price)}</span>
                         </div>
                         <span class="block text-[9.5px] text-slate-400 font-sans mt-1">IVA incluido • Facturamos tu compra</span>
+                        <span class="block text-[9.5px] text-amber-300/95 font-mono mt-1.5 leading-snug"><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i>Precios en MXN sujetos a cambio sin previo aviso por paridad del dólar o error tipográfico/inventario.</span>
                     </div>
 
                     <!-- LOGÍSTICA & STOCK -->
