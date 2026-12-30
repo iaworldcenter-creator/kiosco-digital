@@ -629,7 +629,7 @@
                         </div>
                         <div class="text-[10.5px] text-slate-300 flex items-center gap-1.5">
                             <i class="fa-solid fa-rotate-left text-emerald-400"></i>
-                            <span>Devoluciones hasta <strong>30 días</strong> (envío de retorno pagado por el cliente)</span>
+                                <span>Devoluciones hasta <strong>30 días</strong> únicamente con caja/embalaje original completo para reembolso (envío pagado por el cliente)</span>
                         </div>
                         <div class="text-[10px] text-slate-400 flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-amber-400"></i>
