@@ -521,7 +521,7 @@
                     <div class="w-full pt-2 border-t border-slate-800/80 space-y-2 text-center">
                         <div class="text-[10px] font-mono text-slate-400 flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-shield-halved text-cyan-400"></i>
-                            <span>Garantía Oficial VECTEC • Pedro Moreno 501 A</span>
+                            <span>Garantía Directa del Fabricante • Pedro Moreno 501 A</span>
                         </div>
                         <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-mono font-bold">
                             <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-blue-400"><i class="fa-brands fa-cc-visa"></i> VISA</span>
