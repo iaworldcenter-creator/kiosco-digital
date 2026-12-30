@@ -625,7 +625,11 @@
                         </div>
                         <div class="text-[11px] text-slate-300 flex items-center gap-1.5">
                             <i class="fa-solid fa-truck text-cyan-400"></i>
-                            <span>Entrega GRATIS en Guadalajara</span>
+                            <span>Envío con costo al cliente: Moto ZMG (&lt;$2,000 MXN) · Paquetería 2–7 días (≥$2,000 MXN)</span>
+                        </div>
+                        <div class="text-[10.5px] text-slate-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left text-emerald-400"></i>
+                            <span>Devoluciones hasta <strong>30 días</strong> (envío de retorno pagado por el cliente)</span>
                         </div>
                         <div class="text-[10px] text-slate-400 flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-amber-400"></i>

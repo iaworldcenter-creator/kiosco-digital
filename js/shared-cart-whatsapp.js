@@ -408,98 +408,50 @@
             };
         }
 
-        if (heavyData.isHeavy) {
+            if (heavyData.isHeavy) {
             requiresCustomLogistics = true;
             carrierName = "Paquetería Protegida / Camioneta Especializada";
 
             const excessKg = Math.max(0, heavyData.estimatedWeightKg - 2);
             let calculatedWeightFee = Math.round(120 + (excessKg * 16));
 
-            if (subtotal >= 3000) {
-                finalCost = Math.max(45, calculatedWeightFee - 100);
-                shippingLabel = `Flete Especializado con Subsidio ($${finalCost.toFixed(2)} MXN)`;
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                        <i class="fa-solid fa-box-open text-amber-400"></i>
-                        <span>📦 ARTÍCULO VOLUMINOSO / PESADO DETECTADO (~${heavyData.estimatedWeightKg} kg)</span>
-                    </div>
-                    <p class="text-amber-200 text-[11px]">
-                        <strong>No apto para motocicleta Uber Flash:</strong> Tu pedido incluye ${heavyData.reasons.join(", ")}. Por seguridad y dimensiones, se despacha vía camioneta protegida / paquetería especializada.
-                    </p>
-                    <div class="p-2 bg-slate-950/80 rounded-xl border border-amber-500/30 text-[10.5px] text-slate-300">
-                        🎉 <strong>Subsidio de $100 MXN aplicado</strong> por compra mayor a $3,000 MXN. Tarifa estimada por peso volumétrico: <strong class="text-emerald-300">$${finalCost.toFixed(2)} MXN</strong> (sujeto a validación final con el almacén mayorista).
-                    </div>
-                `;
-            } else {
-                finalCost = calculatedWeightFee;
-                shippingLabel = `Flete Especializado Protegido por Peso (~${heavyData.estimatedWeightKg} kg): $${finalCost.toFixed(2)} MXN`;
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                        <i class="fa-solid fa-weight-hanging text-amber-400"></i>
-                        <span>📦 CÁLCULO POR PESO/VOLUMEN (~${heavyData.estimatedWeightKg} kg)</span>
-                    </div>
-                    <p class="text-amber-200 text-[11px]">
-                        <strong>No apto para motocicleta Uber Flash:</strong> ${heavyData.reasons.join(", ")}. Tarifa de flete calculada por peso volumétrico ($${finalCost.toFixed(2)} MXN) o a coordinar con logística por WhatsApp.
-                    </p>
-                `;
-            }
-        } else if (!uberEstimate.isLocalZMG) {
-            carrierName = "FedEx / DHL / Estafeta Nacional Asegurado";
-            if (subtotal >= 3000) {
-                finalCost = 0;
-                isFreeShipping = true;
-                shippingLabel = "¡ENVÍO NACIONAL GRATIS ASEGURADO! (Compras > $3,000 MXN)";
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
-                        <i class="fa-solid fa-truck-fast text-emerald-400"></i>
-                        <span>🎉 ¡CALIFICAS PARA ENVÍO NACIONAL GRATIS!</span>
-                    </div>
-                    <p class="text-emerald-200 text-[11px]">
-                        Tu compra supera los $3,000 MXN en piezas compactas. Despacho cubierto vía <strong>FedEx / DHL Asegurado ($0.00 MXN)</strong>.
-                    </p>
-                `;
-            } else {
-                finalCost = 180;
-                shippingLabel = "Paquetería Nacional Asegurada FedEx / DHL ($180.00 MXN)";
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-cyan-300 font-bold text-xs">
-                        <i class="fa-solid fa-plane-departure text-cyan-400"></i>
-                        <span>Destino Nacional / Foráneo (FedEx / DHL / Estafeta)</span>
-                    </div>
-                    <p class="text-slate-300 text-[11px]">
-                        Despacho foráneo asegurado con guía de rastreo y firma de entrega ($180.00 MXN). Entrega en 24 a 48 horas hábiles.
-                    </p>
-                `;
-            }
+            finalCost = calculatedWeightFee;
+            shippingLabel = `Flete Especializado Protegido por Peso (~${heavyData.estimatedWeightKg} kg): $${finalCost.toFixed(2)} MXN`;
+            noticeHtml = `
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
+                    <i class="fa-solid fa-weight-hanging text-amber-400"></i>
+                    <span>📦 CÁLCULO POR PESO/VOLUMEN (~${heavyData.estimatedWeightKg} kg) — 2 a 7 días hábiles</span>
+                </div>
+                <p class="text-amber-200 text-[11px]">
+                    <strong>No apto para motocicleta Uber Flash:</strong> ${heavyData.reasons.join(", ")}. Tarifa de flete a cargo del cliente ($${finalCost.toFixed(2)} MXN) vía paquetería especializada (2 a 7 días hábiles según destino).
+                </p>
+            `;
+        } else if (!uberEstimate.isLocalZMG || subtotal >= 2000) {
+            carrierName = "Paquetería Asegurada Nacional (FedEx / DHL / Estafeta)";
+            finalCost = 180;
+            shippingLabel = "Paquetería Asegurada 2 a 7 días hábiles ($180.00 MXN)";
+            noticeHtml = `
+                <div class="flex items-center gap-2 text-cyan-300 font-bold text-xs">
+                    <i class="fa-solid fa-truck-fast text-cyan-400"></i>
+                    <span>${subtotal >= 2000 ? '📦 Paquetería Asegurada (Compras ≥ $2,000 MXN)' : '🚚 Paquetería Nacional Asegurada (FedEx / DHL / Estafeta)'}</span>
+                </div>
+                <p class="text-slate-300 text-[11px]">
+                    Todo envío a domicilio tiene costo a cargo del cliente ($180.00 MXN con guía rastreable y firma). Tiempo de entrega estimado: <strong>2 a 7 días hábiles</strong> según ciudad y paquetería. Devoluciones hasta 30 días (envío de retorno pagado por el cliente).
+                </p>
+            `;
         } else {
             carrierName = `Uber Flash Moto Exprés (${uberEstimate.zoneName})`;
-            
-            if (subtotal >= 3000) {
-                finalCost = 0;
-                isFreeShipping = true;
-                shippingLabel = "¡ENVÍO GRATIS ASEGURADO! (Compras > $3,000 MXN)";
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
-                        <i class="fa-solid fa-gift text-emerald-400"></i>
-                        <span>🎉 ¡CALIFICAS PARA ENVÍO GRATIS!</span>
-                    </div>
-                    <p class="text-emerald-200 text-[11px]">
-                        Por superar los $3,000 MXN en componentes compactos, el flete corre por cuenta de la tienda ($0.00 MXN).
-                    </p>
-                `;
-            } else {
-                finalCost = uberEstimate.fee;
-                shippingLabel = `${uberEstimate.label}`;
-                noticeHtml = `
-                    <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
-                        <i class="fa-solid fa-motorcycle text-amber-400"></i>
-                        <span>🛵 Cotización Dinámica Uber Flash: ${uberEstimate.zoneName}</span>
-                    </div>
-                    <p class="text-slate-300 text-[11px]">
-                        Tarifa calculada en tiempo real según distancia desde <strong>Pedro Moreno 501 A</strong> (${uberEstimate.distanceKm}): <strong class="text-emerald-300">$${finalCost.toFixed(2)} MXN</strong>.
-                    </p>
-                `;
-            }
+            finalCost = uberEstimate.fee;
+            shippingLabel = `${uberEstimate.label} (Entrega Mismo Día < $2,000 MXN)`;
+            noticeHtml = `
+                <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+                    <i class="fa-solid fa-motorcycle text-amber-400"></i>
+                    <span>🛵 Entrega Exprés en Motocicleta (ZMG < $2,000 MXN): ${uberEstimate.zoneName}</span>
+                </div>
+                <p class="text-slate-300 text-[11px]">
+                    Envío en cuestión de horas desde <strong>Pedro Moreno 501 A</strong> (${uberEstimate.distanceKm}) por cuenta del cliente: <strong class="text-emerald-300">$${finalCost.toFixed(2)} MXN</strong>. Devoluciones hasta 30 días con envío a cargo del cliente.
+                </p>
+            `;
         }
 
         noticeHtml += `
@@ -1150,7 +1102,7 @@
                             </div>
                             <div style="display:flex;justify-content:space-between;">
                                 <span style="color:#94a3b8;">Plazo de Entrega:</span>
-                                <strong style="color:#f1f5f9;">24 a 48 horas hábiles</strong>
+                                <strong style="color:#f1f5f9;">Moto ZMG (< $2,000) · Paquetería 2 a 7 días</strong>
                             </div>
                         </div>
 
