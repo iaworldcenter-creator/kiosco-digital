@@ -70,10 +70,11 @@
         if (s.startsWith("./")) s = s.slice(2);
         const path = (window.location.pathname || "").toLowerCase();
         const isVectecHost = path.includes("/vectec/") || path.includes("/pc-custom-lab/") || window.location.protocol === "file:";
+        const imgCacheTag = (s.includes("assets/img/") && !s.includes("?")) ? "?v=20261230_img" : "";
         if (!isVectecHost && s.startsWith("assets/")) {
-            return VECTEC_IMG_CDN + s;
+            return VECTEC_IMG_CDN + s + imgCacheTag;
         }
-        return s;
+        return s + imgCacheTag;
     }
     const DEFAULT_PLACEHOLDER_IMG = resolveVectecAssetUrl("assets/img/placeholders/acc_placeholder.jpg");
 
@@ -161,7 +162,7 @@
         if (indexLoadPromise) return indexLoadPromise;
         indexLoadPromise = (async () => {
         try {
-            const qs = (typeof window !== "undefined" && window.location && window.location.protocol !== "file:") ? "?v=20261230_145" : "";
+            const qs = (typeof window !== "undefined" && window.location && window.location.protocol !== "file:") ? "?v=20261230_img" : "";
             const [searchRes, outletRes] = await Promise.all([
                 fetch(basePath + "inventario_maestro_buscador.json" + qs).catch(() => null),
                 fetch(basePath + "liquidaciones_outlet.json" + qs).catch(() => null)

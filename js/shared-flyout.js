@@ -336,7 +336,7 @@
         "precio": 2352.74,
         "precio_original": 2352.74,
         "descuento_pct": 0,
-        "img": "https://iaworldcenter-creator.github.io/vectec/assets/img/placeholders/acc_placeholder.jpg",
+        "img": "https://iaworldcenter-creator.github.io/vectec/assets/img/MONSMG2360.webp",
         "categoria": "Monitores & Pantallas"
       },
       {
