@@ -308,21 +308,15 @@
         });
     };
 
-    // 6b. Conversor de Moneda (MXN / USD)
-    window.setCurrencyDisplay = function(curr) {
+    // 6b. Moneda fija exclusivamente en Pesos Mexicanos (MXN)
+    window.activeCurrency = 'MXN';
+    window.setCurrencyDisplay = function() {
         try {
-            window.activeCurrency = curr;
-            localStorage.setItem('pc_custom_currency', curr);
+            window.activeCurrency = 'MXN';
+            localStorage.setItem('pc_custom_currency', 'MXN');
             const btnMxn = document.getElementById('currencyToggleMXN');
-            const btnUsd = document.getElementById('currencyToggleUSD');
-            if (btnMxn && btnUsd) {
-                if (curr === 'USD') {
-                    btnUsd.className = 'px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black transition cursor-pointer';
-                    btnMxn.className = 'px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition cursor-pointer';
-                } else {
-                    btnMxn.className = 'px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black transition cursor-pointer';
-                    btnUsd.className = 'px-2 py-0.5 rounded-full text-slate-300 hover:text-white transition cursor-pointer';
-                }
+            if (btnMxn) {
+                btnMxn.className = 'px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black transition cursor-pointer';
             }
             if (typeof renderExactCatalogView === 'function') renderExactCatalogView();
             if (typeof window.syncBoutiqueCart === 'function') window.syncBoutiqueCart();
