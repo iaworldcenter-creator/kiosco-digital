@@ -1,14 +1,18 @@
-# Kiosco Digital | Ecosistema Comercial BAZAR NFL GDL
-> Arquitectura y Capacidades Operativas para Agentes Autónomos de Inteligencia Artificial (Lighthouse 13.4+ / WebMCP Standard).
+# Kiosco Digital & VECTEC Guadalajara
+> Tienda oficial en Pedro Moreno 501 A, Guadalajara Centro, Jalisco (CP 44100). Precios netos en MXN con IVA incluido y herramientas WebMCP reales para agentes de IA.
 
-## Descripción General
-Boutique oficial del ecosistema comercial en Guadalajara Centro (Pedro Moreno 501 A).
+## Descripción
+Kiosco editorial, monitores, impresoras, punto de venta y hardware de cómputo con despacho el mismo día en Pedro Moreno 501 A.
 
-## Herramientas Agénticas Disponibles (WebMCP)
-- [Catálogo y Tienda](https://iaworldcenter-creator.github.io/kiosco-digital/)
-- [Checkout Unificado](https://iaworldcenter-creator.github.io/kiosco-digital/checkout.html)
+## Enlaces para Navegación y Compra
+- [Catálogo Principal](https://iaworldcenter-creator.github.io/kiosco-digital/)
+- [Checkout Mercado Pago / WhatsApp](https://iaworldcenter-creator.github.io/kiosco-digital/checkout.html)
+- [Contexto Extendido IA](https://iaworldcenter-creator.github.io/kiosco-digital/llms-full.txt)
+- [Feed Google Shopping (Merchant XML)](https://iaworldcenter-creator.github.io/kiosco-digital/merchant.xml)
+- [Mapa del Sitio](https://iaworldcenter-creator.github.io/kiosco-digital/sitemap.xml)
 
-## Directrices de Navegación Machine-to-Machine
-- Cumplimiento estricto WCAG 2.2 AA (áreas táctiles >= 48px).
-- Estabilidad visual garantizada (CLS < 0.05).
-- Soporte para protocolo WebMCP declarativo e imperativo.
+## Herramientas WebMCP (navigator.modelContext / window.VECTEC_AGENT_TOOLS)
+- `search_catalog(query, limit)`: Busca artículos disponibles por nombre, marca o SKU y devuelve precio en MXN y existencia.
+- `get_product_details(sku)`: Devuelve ficha técnica, precio directo en MXN y URL del artículo.
+- `add_to_cart(sku, quantity)`: Agrega artículos al carrito persistente del comprador.
+- `get_cart_and_checkout()`: Devuelve totales actuales en MXN y enlace directo a checkout.

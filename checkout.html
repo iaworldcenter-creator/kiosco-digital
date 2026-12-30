@@ -168,23 +168,7 @@
         });
       } catch(err) {}
     }
-
-    if ('modelContext' in navigator && navigator.modelContext && navigator.modelContext.registerTool) {
-      try {
-        navigator.modelContext.registerTool({
-          name: 'search_catalog',
-          description: 'Busca productos en el catálogo comercial.',
-          inputSchema: {
-            type: 'object',
-            properties: { query: { type: 'string', description: 'Término de búsqueda' } },
-            required: ['query']
-          },
-          execute: async ({ query }) => {
-            return { status: 'success', message: 'Búsqueda ejecutada' };
-          }
-        });
-      } catch(e) {}
-    }
+    // WebMCP real registrado por js/shared-webmcp.js
   </script>
 
 </head>
@@ -1178,5 +1162,6 @@
       }
     }
   </script>
+    <script defer src="js/shared-analytics.js"></script>
 </body>
 </html>

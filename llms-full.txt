@@ -1,13 +1,25 @@
-# Kiosco Digital
+# Kiosco Digital & VECTEC Guadalajara — Contexto Técnico Completo para Agentes de IA
 
-Machine-readable context for AI agents visiting kiosco-digital.
+## Identidad Comercial
+- Nombre: Kiosco Digital & VECTEC Guadalajara
+- Ubicación Física: Pedro Moreno 501 A, Zona Centro, Guadalajara, Jalisco, México, CP 44100
+- Horario: Lunes a Sábado 09:00 a 19:00 (GMT-6)
+- Teléfono / WhatsApp: +52 33 3653 6348 / +52 33 3727 1440
+- Moneda: Pesos Mexicanos (MXN) con precio directo neto sobre costo (sin descuentos engañosos ni cashback).
+- Métodos de pago: Mercado Pago (tarjetas crédito/débito, SPEI, OXXO) y WhatsApp / Mostrador.
 
-## Description
-This website belongs to the brand ecosystem of Puesto de Revistas & Bazar, providing tech services, gadgets, and general store inventory in Guadalajara, Mexico.
+## Endpoints Estructurados Machine-to-Machine
+- Catálogo compacto JSON: https://iaworldcenter-creator.github.io/kiosco-digital/data/catalogo_maestro_compact.json
+- Manifiesto de departamentos: https://iaworldcenter-creator.github.io/kiosco-digital/data/departments_manifest.json
+- Feed Google Shopping RSS 2.0: https://iaworldcenter-creator.github.io/kiosco-digital/merchant.xml
+- Sitemap XML: https://iaworldcenter-creator.github.io/kiosco-digital/sitemap.xml
+- Pasarela Checkout Cloudflare Worker: https://vectec-mp-checkout.iaworldcenter.workers.dev
 
-## Key Actions
-- [Homepage](index.html)
-- [Checkout & Cart](checkout.html)
+## Capacidades Agénticas (WebMCP Imperativo)
+1. `search_catalog` (`{ query: string, limit?: number }`)
+2. `get_product_details` (`{ sku: string }`)
+3. `add_to_cart` (`{ sku: string, quantity?: number }`)
+4. `get_cart_and_checkout` (`{}`)
 
-## Additional Details
-All operations are local, B2B, and B2C retail.
+## Aviso Comercial
+Precios en MXN sujetos a cambio sin previo aviso por fluctuación cambiaria del dólar y disponibilidad de inventario.
