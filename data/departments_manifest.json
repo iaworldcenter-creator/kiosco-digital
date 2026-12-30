@@ -1,6 +1,9 @@
 {
-  "version": "202612291823_s1326",
+  "version": "202612292013_s1326",
+  "generatedAt": "2026-12-29T20:13:22Z",
+  "totalProducts": 18393,
   "total_products": 18393,
+  "departmentsCount": 67,
   "total_departments": 67,
   "departments": {
     "procesadores": {
@@ -9,6 +12,9 @@
       "icon": "fa-microchip",
       "order": 1,
       "count": 90,
+      "files": [
+        "data/departments/procesadores_p1.json"
+      ],
       "parts": [
         "procesadores_p1.json"
       ]
@@ -19,6 +25,9 @@
       "icon": "fa-chess-board",
       "order": 2,
       "count": 113,
+      "files": [
+        "data/departments/tarjetas_madre_p1.json"
+      ],
       "parts": [
         "tarjetas_madre_p1.json"
       ]
@@ -29,6 +38,9 @@
       "icon": "fa-memory",
       "order": 3,
       "count": 80,
+      "files": [
+        "data/departments/memorias_ram_pc_p1.json"
+      ],
       "parts": [
         "memorias_ram_pc_p1.json"
       ]
@@ -39,6 +51,9 @@
       "icon": "fa-server",
       "order": 4,
       "count": 275,
+      "files": [
+        "data/departments/gabinetes_p1.json"
+      ],
       "parts": [
         "gabinetes_p1.json"
       ]
@@ -49,6 +64,9 @@
       "icon": "fa-vr-cardboard",
       "order": 5,
       "count": 53,
+      "files": [
+        "data/departments/tarjetas_video_p1.json"
+      ],
       "parts": [
         "tarjetas_video_p1.json"
       ]
@@ -59,6 +77,9 @@
       "icon": "fa-fan",
       "order": 6,
       "count": 237,
+      "files": [
+        "data/departments/enfriamiento_p1.json"
+      ],
       "parts": [
         "enfriamiento_p1.json"
       ]
@@ -69,6 +90,9 @@
       "icon": "fa-bolt",
       "order": 7,
       "count": 97,
+      "files": [
+        "data/departments/fuentes_energia_p1.json"
+      ],
       "parts": [
         "fuentes_energia_p1.json"
       ]
@@ -79,6 +103,9 @@
       "icon": "fa-hard-drive",
       "order": 8,
       "count": 73,
+      "files": [
+        "data/departments/ssds_m2_nvme_p1.json"
+      ],
       "parts": [
         "ssds_m2_nvme_p1.json"
       ]
@@ -89,6 +116,9 @@
       "icon": "fa-hard-drive",
       "order": 9,
       "count": 180,
+      "files": [
+        "data/departments/discos_duros_hdd_internos_p1.json"
+      ],
       "parts": [
         "discos_duros_hdd_internos_p1.json"
       ]
@@ -99,6 +129,11 @@
       "icon": "fa-desktop",
       "order": 10,
       "count": 680,
+      "files": [
+        "data/departments/monitores_pantallas_p1.json",
+        "data/departments/monitores_pantallas_p2.json",
+        "data/departments/monitores_pantallas_p3.json"
+      ],
       "parts": [
         "monitores_pantallas_p1.json",
         "monitores_pantallas_p2.json",
@@ -111,6 +146,9 @@
       "icon": "fa-keyboard",
       "order": 11,
       "count": 219,
+      "files": [
+        "data/departments/teclados_p1.json"
+      ],
       "parts": [
         "teclados_p1.json"
       ]
@@ -121,6 +159,10 @@
       "icon": "fa-mouse",
       "order": 12,
       "count": 386,
+      "files": [
+        "data/departments/ratones_mouse_p1.json",
+        "data/departments/ratones_mouse_p2.json"
+      ],
       "parts": [
         "ratones_mouse_p1.json",
         "ratones_mouse_p2.json"
@@ -132,6 +174,9 @@
       "icon": "fa-keyboard",
       "order": 13,
       "count": 156,
+      "files": [
+        "data/departments/combos_teclado_mouse_p1.json"
+      ],
       "parts": [
         "combos_teclado_mouse_p1.json"
       ]
@@ -142,6 +187,10 @@
       "icon": "fa-laptop",
       "order": 14,
       "count": 322,
+      "files": [
+        "data/departments/laptops_portatiles_p1.json",
+        "data/departments/laptops_portatiles_p2.json"
+      ],
       "parts": [
         "laptops_portatiles_p1.json",
         "laptops_portatiles_p2.json"
@@ -153,6 +202,9 @@
       "icon": "fa-cube",
       "order": 15,
       "count": 115,
+      "files": [
+        "data/departments/mini_pcs_nuc_p1.json"
+      ],
       "parts": [
         "mini_pcs_nuc_p1.json"
       ]
@@ -163,6 +215,9 @@
       "icon": "fa-computer",
       "order": 16,
       "count": 182,
+      "files": [
+        "data/departments/computadoras_ensambladas_p1.json"
+      ],
       "parts": [
         "computadoras_ensambladas_p1.json"
       ]
@@ -173,6 +228,9 @@
       "icon": "fa-tv",
       "order": 17,
       "count": 58,
+      "files": [
+        "data/departments/computadoras_all_in_one_p1.json"
+      ],
       "parts": [
         "computadoras_all_in_one_p1.json"
       ]
@@ -183,6 +241,9 @@
       "icon": "fa-server",
       "order": 18,
       "count": 104,
+      "files": [
+        "data/departments/servidores_enterprise_p1.json"
+      ],
       "parts": [
         "servidores_enterprise_p1.json"
       ]
@@ -193,6 +254,10 @@
       "icon": "fa-car-battery",
       "order": 19,
       "count": 534,
+      "files": [
+        "data/departments/no_breaks_ups_p1.json",
+        "data/departments/no_breaks_ups_p2.json"
+      ],
       "parts": [
         "no_breaks_ups_p1.json",
         "no_breaks_ups_p2.json"
@@ -204,6 +269,9 @@
       "icon": "fa-bolt",
       "order": 20,
       "count": 162,
+      "files": [
+        "data/departments/reguladores_voltaje_p1.json"
+      ],
       "parts": [
         "reguladores_voltaje_p1.json"
       ]
@@ -214,6 +282,10 @@
       "icon": "fa-plug-circle-bolt",
       "order": 21,
       "count": 521,
+      "files": [
+        "data/departments/cargadores_baterias_powerbanks_p1.json",
+        "data/departments/cargadores_baterias_powerbanks_p2.json"
+      ],
       "parts": [
         "cargadores_baterias_powerbanks_p1.json",
         "cargadores_baterias_powerbanks_p2.json"
@@ -225,6 +297,9 @@
       "icon": "fa-hard-drive",
       "order": 22,
       "count": 65,
+      "files": [
+        "data/departments/discos_duros_externos_p1.json"
+      ],
       "parts": [
         "discos_duros_externos_p1.json"
       ]
@@ -235,6 +310,9 @@
       "icon": "fa-sd-card",
       "order": 23,
       "count": 99,
+      "files": [
+        "data/departments/tarjetas_microsd_p1.json"
+      ],
       "parts": [
         "tarjetas_microsd_p1.json"
       ]
@@ -245,6 +323,9 @@
       "icon": "fa-usb",
       "order": 24,
       "count": 174,
+      "files": [
+        "data/departments/memorias_usb_pendrives_p1.json"
+      ],
       "parts": [
         "memorias_usb_pendrives_p1.json"
       ]
@@ -255,6 +336,9 @@
       "icon": "fa-laptop",
       "order": 25,
       "count": 36,
+      "files": [
+        "data/departments/memorias_ram_laptop_p1.json"
+      ],
       "parts": [
         "memorias_ram_laptop_p1.json"
       ]
@@ -265,6 +349,9 @@
       "icon": "fa-server",
       "order": 26,
       "count": 34,
+      "files": [
+        "data/departments/memorias_ram_servidor_p1.json"
+      ],
       "parts": [
         "memorias_ram_servidor_p1.json"
       ]
@@ -275,6 +362,10 @@
       "icon": "fa-headphones",
       "order": 27,
       "count": 542,
+      "files": [
+        "data/departments/diademas_headsets_p1.json",
+        "data/departments/diademas_headsets_p2.json"
+      ],
       "parts": [
         "diademas_headsets_p1.json",
         "diademas_headsets_p2.json"
@@ -286,6 +377,9 @@
       "icon": "fa-volume-high",
       "order": 28,
       "count": 296,
+      "files": [
+        "data/departments/bocinas_sonido_p1.json"
+      ],
       "parts": [
         "bocinas_sonido_p1.json"
       ]
@@ -296,6 +390,9 @@
       "icon": "fa-microphone",
       "order": 29,
       "count": 31,
+      "files": [
+        "data/departments/microfonos_p1.json"
+      ],
       "parts": [
         "microfonos_p1.json"
       ]
@@ -306,6 +403,9 @@
       "icon": "fa-camera",
       "order": 30,
       "count": 75,
+      "files": [
+        "data/departments/webcams_videoconferencia_p1.json"
+      ],
       "parts": [
         "webcams_videoconferencia_p1.json"
       ]
@@ -316,6 +416,9 @@
       "icon": "fa-video",
       "order": 31,
       "count": 209,
+      "files": [
+        "data/departments/proyectores_presentacion_p1.json"
+      ],
       "parts": [
         "proyectores_presentacion_p1.json"
       ]
@@ -326,6 +429,10 @@
       "icon": "fa-video",
       "order": 32,
       "count": 642,
+      "files": [
+        "data/departments/camaras_seguridad_cctv_p1.json",
+        "data/departments/camaras_seguridad_cctv_p2.json"
+      ],
       "parts": [
         "camaras_seguridad_cctv_p1.json",
         "camaras_seguridad_cctv_p2.json"
@@ -337,6 +444,9 @@
       "icon": "fa-compact-disc",
       "order": 33,
       "count": 192,
+      "files": [
+        "data/departments/grabadores_dvr_nvr_p1.json"
+      ],
       "parts": [
         "grabadores_dvr_nvr_p1.json"
       ]
@@ -347,6 +457,9 @@
       "icon": "fa-fingerprint",
       "order": 34,
       "count": 148,
+      "files": [
+        "data/departments/control_acceso_biometricos_p1.json"
+      ],
       "parts": [
         "control_acceso_biometricos_p1.json"
       ]
@@ -357,6 +470,9 @@
       "icon": "fa-shield-halved",
       "order": 35,
       "count": 47,
+      "files": [
+        "data/departments/alarmas_sensores_seguridad_p1.json"
+      ],
       "parts": [
         "alarmas_sensores_seguridad_p1.json"
       ]
@@ -367,6 +483,9 @@
       "icon": "fa-phone",
       "order": 36,
       "count": 52,
+      "files": [
+        "data/departments/telefonia_conmutadores_p1.json"
+      ],
       "parts": [
         "telefonia_conmutadores_p1.json"
       ]
@@ -377,6 +496,10 @@
       "icon": "fa-network-wired",
       "order": 37,
       "count": 465,
+      "files": [
+        "data/departments/switches_red_p1.json",
+        "data/departments/switches_red_p2.json"
+      ],
       "parts": [
         "switches_red_p1.json",
         "switches_red_p2.json"
@@ -388,6 +511,10 @@
       "icon": "fa-wifi",
       "order": 38,
       "count": 388,
+      "files": [
+        "data/departments/routers_access_points_p1.json",
+        "data/departments/routers_access_points_p2.json"
+      ],
       "parts": [
         "routers_access_points_p1.json",
         "routers_access_points_p2.json"
@@ -399,6 +526,9 @@
       "icon": "fa-satellite-dish",
       "order": 39,
       "count": 80,
+      "files": [
+        "data/departments/antenas_radioenlaces_p1.json"
+      ],
       "parts": [
         "antenas_radioenlaces_p1.json"
       ]
@@ -409,6 +539,10 @@
       "icon": "fa-network-wired",
       "order": 40,
       "count": 525,
+      "files": [
+        "data/departments/cableado_estructurado_p1.json",
+        "data/departments/cableado_estructurado_p2.json"
+      ],
       "parts": [
         "cableado_estructurado_p1.json",
         "cableado_estructurado_p2.json"
@@ -420,6 +554,9 @@
       "icon": "fa-network-wired",
       "order": 41,
       "count": 101,
+      "files": [
+        "data/departments/fibra_optica_transceivers_p1.json"
+      ],
       "parts": [
         "fibra_optica_transceivers_p1.json"
       ]
@@ -430,6 +567,9 @@
       "icon": "fa-server",
       "order": 42,
       "count": 237,
+      "files": [
+        "data/departments/racks_gabinetes_servidor_p1.json"
+      ],
       "parts": [
         "racks_gabinetes_servidor_p1.json"
       ]
@@ -440,6 +580,10 @@
       "icon": "fa-print",
       "order": 43,
       "count": 261,
+      "files": [
+        "data/departments/impresoras_multifuncionales_p1.json",
+        "data/departments/impresoras_multifuncionales_p2.json"
+      ],
       "parts": [
         "impresoras_multifuncionales_p1.json",
         "impresoras_multifuncionales_p2.json"
@@ -451,6 +595,11 @@
       "icon": "fa-cubes",
       "order": 44,
       "count": 1012,
+      "files": [
+        "data/departments/toners_laser_p1.json",
+        "data/departments/toners_laser_p2.json",
+        "data/departments/toners_laser_p3.json"
+      ],
       "parts": [
         "toners_laser_p1.json",
         "toners_laser_p2.json",
@@ -463,6 +612,10 @@
       "icon": "fa-droplet",
       "order": 45,
       "count": 710,
+      "files": [
+        "data/departments/tintas_cartuchos_p1.json",
+        "data/departments/tintas_cartuchos_p2.json"
+      ],
       "parts": [
         "tintas_cartuchos_p1.json",
         "tintas_cartuchos_p2.json"
@@ -474,6 +627,9 @@
       "icon": "fa-ruler-combined",
       "order": 46,
       "count": 36,
+      "files": [
+        "data/departments/plotters_gran_formato_p1.json"
+      ],
       "parts": [
         "plotters_gran_formato_p1.json"
       ]
@@ -484,6 +640,9 @@
       "icon": "fa-tags",
       "order": 47,
       "count": 356,
+      "files": [
+        "data/departments/etiquetas_ribbons_p1.json"
+      ],
       "parts": [
         "etiquetas_ribbons_p1.json"
       ]
@@ -494,6 +653,9 @@
       "icon": "fa-scanner",
       "order": 48,
       "count": 108,
+      "files": [
+        "data/departments/escaneres_digitalizadores_p1.json"
+      ],
       "parts": [
         "escaneres_digitalizadores_p1.json"
       ]
@@ -504,6 +666,9 @@
       "icon": "fa-compact-disc",
       "order": 49,
       "count": 83,
+      "files": [
+        "data/departments/sistemas_operativos_p1.json"
+      ],
       "parts": [
         "sistemas_operativos_p1.json"
       ]
@@ -514,6 +679,9 @@
       "icon": "fa-file-lines",
       "order": 50,
       "count": 95,
+      "files": [
+        "data/departments/ofimatica_productividad_p1.json"
+      ],
       "parts": [
         "ofimatica_productividad_p1.json"
       ]
@@ -524,6 +692,9 @@
       "icon": "fa-calculator",
       "order": 51,
       "count": 250,
+      "files": [
+        "data/departments/software_contable_administrativo_p1.json"
+      ],
       "parts": [
         "software_contable_administrativo_p1.json"
       ]
@@ -534,6 +705,9 @@
       "icon": "fa-shield",
       "order": 52,
       "count": 414,
+      "files": [
+        "data/departments/antivirus_seguridad_digital_p1.json"
+      ],
       "parts": [
         "antivirus_seguridad_digital_p1.json"
       ]
@@ -544,6 +718,9 @@
       "icon": "fa-certificate",
       "order": 53,
       "count": 71,
+      "files": [
+        "data/departments/garantias_polizas_servicio_p1.json"
+      ],
       "parts": [
         "garantias_polizas_servicio_p1.json"
       ]
@@ -554,6 +731,11 @@
       "icon": "fa-barcode",
       "order": 54,
       "count": 706,
+      "files": [
+        "data/departments/punto_de_venta_p1.json",
+        "data/departments/punto_de_venta_p2.json",
+        "data/departments/punto_de_venta_p3.json"
+      ],
       "parts": [
         "punto_de_venta_p1.json",
         "punto_de_venta_p2.json",
@@ -566,6 +748,9 @@
       "icon": "fa-mobile-screen-button",
       "order": 55,
       "count": 111,
+      "files": [
+        "data/departments/smartphones_celulares_p1.json"
+      ],
       "parts": [
         "smartphones_celulares_p1.json"
       ]
@@ -576,6 +761,9 @@
       "icon": "fa-tablet-screen-button",
       "order": 56,
       "count": 102,
+      "files": [
+        "data/departments/tablets_ipads_p1.json"
+      ],
       "parts": [
         "tablets_ipads_p1.json"
       ]
@@ -586,6 +774,9 @@
       "icon": "fa-clock",
       "order": 57,
       "count": 61,
+      "files": [
+        "data/departments/smartwatches_wearables_p1.json"
+      ],
       "parts": [
         "smartwatches_wearables_p1.json"
       ]
@@ -596,6 +787,9 @@
       "icon": "fa-spray-can-sparkles",
       "order": 58,
       "count": 124,
+      "files": [
+        "data/departments/limpieza_mantenimiento_p1.json"
+      ],
       "parts": [
         "limpieza_mantenimiento_p1.json"
       ]
@@ -606,6 +800,13 @@
       "icon": "fa-plug",
       "order": 59,
       "count": 1092,
+      "files": [
+        "data/departments/cables_adaptadores_p1.json",
+        "data/departments/cables_adaptadores_p2.json",
+        "data/departments/cables_adaptadores_p3.json",
+        "data/departments/cables_adaptadores_p4.json",
+        "data/departments/cables_adaptadores_p5.json"
+      ],
       "parts": [
         "cables_adaptadores_p1.json",
         "cables_adaptadores_p2.json",
@@ -620,6 +821,9 @@
       "icon": "fa-briefcase",
       "order": 60,
       "count": 251,
+      "files": [
+        "data/departments/mochilas_fundas_maletines_p1.json"
+      ],
       "parts": [
         "mochilas_fundas_maletines_p1.json"
       ]
@@ -630,6 +834,10 @@
       "icon": "fa-tv",
       "order": 61,
       "count": 411,
+      "files": [
+        "data/departments/soportes_ergonomia_p1.json",
+        "data/departments/soportes_ergonomia_p2.json"
+      ],
       "parts": [
         "soportes_ergonomia_p1.json",
         "soportes_ergonomia_p2.json"
@@ -641,6 +849,9 @@
       "icon": "fa-layer-group",
       "order": 62,
       "count": 153,
+      "files": [
+        "data/departments/hubs_docks_estaciones_p1.json"
+      ],
       "parts": [
         "hubs_docks_estaciones_p1.json"
       ]
@@ -651,6 +862,9 @@
       "icon": "fa-wrench",
       "order": 63,
       "count": 46,
+      "files": [
+        "data/departments/herramientas_servicio_tecnico_p1.json"
+      ],
       "parts": [
         "herramientas_servicio_tecnico_p1.json"
       ]
@@ -661,6 +875,9 @@
       "icon": "fa-lock",
       "order": 64,
       "count": 60,
+      "files": [
+        "data/departments/candados_seguridad_laptop_p1.json"
+      ],
       "parts": [
         "candados_seguridad_laptop_p1.json"
       ]
@@ -671,6 +888,9 @@
       "icon": "fa-snowflake",
       "order": 65,
       "count": 49,
+      "files": [
+        "data/departments/climatizacion_aires_acondicionados_p1.json"
+      ],
       "parts": [
         "climatizacion_aires_acondicionados_p1.json"
       ]
@@ -681,6 +901,9 @@
       "icon": "fa-gamepad",
       "order": 66,
       "count": 200,
+      "files": [
+        "data/departments/gaming_consolas_sillas_p1.json"
+      ],
       "parts": [
         "gaming_consolas_sillas_p1.json"
       ]
@@ -691,6 +914,17 @@
       "icon": "fa-boxes-stacked",
       "order": 67,
       "count": 2556,
+      "files": [
+        "data/departments/accesorios_perifericos_p1.json",
+        "data/departments/accesorios_perifericos_p2.json",
+        "data/departments/accesorios_perifericos_p3.json",
+        "data/departments/accesorios_perifericos_p4.json",
+        "data/departments/accesorios_perifericos_p5.json",
+        "data/departments/accesorios_perifericos_p6.json",
+        "data/departments/accesorios_perifericos_p7.json",
+        "data/departments/accesorios_perifericos_p8.json",
+        "data/departments/accesorios_perifericos_p9.json"
+      ],
       "parts": [
         "accesorios_perifericos_p1.json",
         "accesorios_perifericos_p2.json",

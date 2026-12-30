@@ -370,23 +370,33 @@
         
         const fichaUrl = item.ficha_tecnica_url || item.ficha_url || "";
 
+        const VECTEC_CDN = "https://iaworldcenter-creator.github.io/vectec/";
+        const resolveModalAsset = (p) => {
+            if (!p) return resolveModalAsset("assets/img/placeholders/acc_placeholder.jpg");
+            let s = String(p).trim().replace(/iaworldcenter-creator\.github\.io\/VECTEC\//gi, "iaworldcenter-creator.github.io/vectec/");
+            if (s.startsWith("http://") || s.startsWith("https://")) return s;
+            if (s.startsWith("./")) s = s.slice(2);
+            const path = (window.location.pathname || "").toLowerCase();
+            const isVectecHost = path.includes("/vectec/") || path.includes("/pc-custom-lab/") || window.location.protocol === "file:";
+            return (!isVectecHost && s.startsWith("assets/")) ? (VECTEC_CDN + s) : s;
+        };
+        const modalPlaceholderImg = resolveModalAsset("assets/img/placeholders/acc_placeholder.jpg");
+
         let mainImg = item.imagen || item.img || (item.k && item.k[0]) || "";
-        if (!mainImg || !mainImg.startsWith("http")) {
-            if (mainImg && (mainImg.startsWith("assets/") || mainImg.startsWith("./assets/"))) {
-                // mantener
-            } else {
-                mainImg = `assets/img/${baseSku}.webp`;
-            }
+        if (!mainImg || (!mainImg.startsWith("http") && !mainImg.startsWith("assets/") && !mainImg.startsWith("./assets/"))) {
+            mainImg = `assets/img/${baseSku}.webp`;
         }
+        mainImg = resolveModalAsset(mainImg);
 
         const vista1 = mainImg;
-        const vista2 = (item.k && item.k[1]) ? item.k[1] : (item.imagen_secundaria || mainImg);
+        const rawVista2 = (item.k && item.k[1]) ? item.k[1] : (item.imagen_secundaria || mainImg);
+        const vista2 = resolveModalAsset(rawVista2);
 
         const galleryImgs = [vista1];
         if (vista2 && vista2 !== vista1) {
             galleryImgs.push(vista2);
         }
-        galleryImgs.push("assets/img/mascota_tigre.webp");
+        galleryImgs.push(resolveModalAsset("assets/img/mascota_tigre.webp"));
 
         const uniqueGallery = [...new Set(galleryImgs)];
 
@@ -427,7 +437,7 @@
                             width="360"
                             height="360"
                             class="w-full h-full object-contain transition-opacity duration-200"
-                            onerror="this.onerror=null; this.src='assets/img/placeholders/acc_placeholder.jpg';"
+                            onerror="this.onerror=null; this.src='${modalPlaceholderImg}';"
                         />
                     </div>
 
@@ -458,7 +468,7 @@
                                 class="thumb-btn w-12 h-12 rounded-xl bg-slate-950 border ${idx === 0 ? 'ring-2 ring-cyan-400 border-cyan-400 bg-cyan-950/40' : 'border-slate-800 hover:border-slate-600'} p-1 shrink-0 overflow-hidden transition cursor-pointer flex items-center justify-center shadow"
                                 title="Ver miniatura ${idx + 1}"
                             >
-                                <img src="${imgSrc}" alt="Miniatura ${idx + 1}" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='assets/img/placeholders/acc_placeholder.jpg';" />
+                                <img src="${imgSrc}" alt="Miniatura ${idx + 1}" class="w-full h-full object-contain" onerror="this.onerror=null; this.src='${modalPlaceholderImg}';" />
                             </button>
                         `).join('')}
                     </div>

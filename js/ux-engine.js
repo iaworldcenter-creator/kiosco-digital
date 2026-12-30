@@ -18,6 +18,9 @@ this.symptomMap = {
 if (this.input) this.init();
 }
 init() {
+if (window.VECTEC_INSTANT_SEARCH_ACTIVE || document.getElementById('boutique-autocomplete-box') || document.getElementById('search-results-dropdown') || document.querySelector('script[src*="shared-instant-search"]')) {
+return;
+}
 const urlParams = new URLSearchParams(window.location.search);
 const currentQuery = urlParams.get('q') || urlParams.get('search');
 if (currentQuery && this.input) {

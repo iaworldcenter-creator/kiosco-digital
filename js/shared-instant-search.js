@@ -40,13 +40,29 @@
 
     // Determinar ruta base a data/ según la ubicación de la página
     function detectBasePath() {
-        const path = window.location.pathname;
-        if (path.includes("/VECTEC/") || path.includes("/ofertas-y-liquidaciones/") || 
+        const path = (window.location.pathname || "").toLowerCase();
+        if (path.includes("/vectec/") || path.includes("/ofertas-y-liquidaciones") || 
             path.includes("/bazar-viamx-nfl.gdl/") || path.includes("/mi-puesto-bazar/")) {
             return "data/";
         }
         return "data/";
     }
+
+    const VECTEC_IMG_CDN = "https://iaworldcenter-creator.github.io/vectec/";
+    function resolveVectecAssetUrl(url) {
+        if (!url) return resolveVectecAssetUrl("assets/img/placeholders/acc_placeholder.jpg");
+        let s = String(url).trim();
+        s = s.replace(/iaworldcenter-creator\.github\.io\/VECTEC\//gi, "iaworldcenter-creator.github.io/vectec/");
+        if (s.startsWith("http://") || s.startsWith("https://")) return s;
+        if (s.startsWith("./")) s = s.slice(2);
+        const path = (window.location.pathname || "").toLowerCase();
+        const isVectecHost = path.includes("/vectec/") || path.includes("/pc-custom-lab/") || window.location.protocol === "file:";
+        if (!isVectecHost && s.startsWith("assets/")) {
+            return VECTEC_IMG_CDN + s;
+        }
+        return s;
+    }
+    const DEFAULT_PLACEHOLDER_IMG = resolveVectecAssetUrl("assets/img/placeholders/acc_placeholder.jpg");
 
     basePath = detectBasePath();
 
@@ -126,8 +142,11 @@
     }
 
     // Carga asíncrona no bloqueante del índice ligero
+    let indexLoadPromise = null;
     async function loadSearchIndexes() {
         if (isCatalogLoaded) return;
+        if (indexLoadPromise) return indexLoadPromise;
+        indexLoadPromise = (async () => {
         try {
             const [searchRes, outletRes] = await Promise.all([
                 fetch(basePath + "inventario_maestro_buscador.json").catch(() => null),
@@ -161,6 +180,8 @@
         } catch (e) {
             console.warn("[VECTEC Buscador] Carga diferida local:", e);
         }
+        })();
+        return indexLoadPromise;
     }
 
     // Inicializar carga tras idle del navegador
@@ -287,6 +308,13 @@
     // Renderizar resultados en el contenedor flyout de búsqueda
     function renderSearchResults(query, containerEl) {
         if (!containerEl) return;
+        const legacySugg = document.getElementById("search-suggestions");
+        if (legacySugg && legacySugg !== containerEl) legacySugg.style.display = "none";
+        const dupMaster = document.getElementById("master-autocomplete-box");
+        if (dupMaster && dupMaster !== containerEl) {
+            dupMaster.classList.add("hidden");
+            dupMaster.innerHTML = "";
+        }
 
         const results = searchProducts(query);
         containerEl.classList.remove("hidden");
@@ -304,13 +332,14 @@
                         const isClaveB = rawSku.startsWith("B-") || item.prov === "B" || item.clave_proveedor === "B";
                         const cleanSku = rawSku.startsWith("A-") || rawSku.startsWith("B-") ? rawSku : (isClaveB ? "B-" + rawSku : "A-" + rawSku);
                         const isAgotado = item.d === 0 || item.stk === 0 || item.disponible === false || item.est_com === "bajo_pedido" || item.estado_comercial === "bajo_pedido";
-                        const img = item.img || item.imagen || (isClaveB ? `assets/img/B-${cleanSku.replace(/^B-/, '')}.webp` : `assets/img/${cleanSku.replace(/^A-/, '')}.webp`);
+                        const rawImg = item.img || item.imagen || (isClaveB ? `assets/img/B-${cleanSku.replace(/^B-/, '')}.webp` : `assets/img/${cleanSku.replace(/^A-/, '')}.webp`);
+                        const img = resolveVectecAssetUrl(rawImg);
                         const price = parseFloat(item.p || item.precio || item.price || 0);
                         const origPrice = price;
 
                         return `
                             <div class="p-3 hover:bg-slate-800/90 transition flex items-center gap-3 group cursor-pointer" onclick="handleSearchResultClick('${cleanSku}')">
-                                <img src="${img}" alt="${escapeHtml(item.n || item.nombre)}" class="w-12 h-12 object-contain bg-slate-950 rounded-lg p-1 shrink-0 border border-slate-700/50" onerror="this.onerror=null; this.src='assets/img/placeholders/acc_placeholder.jpg';" />
+                                <img src="${img}" alt="${escapeHtml(item.n || item.nombre)}" class="w-12 h-12 object-contain bg-slate-950 rounded-lg p-1 shrink-0 border border-slate-700/50" onerror="this.onerror=null; this.src='${DEFAULT_PLACEHOLDER_IMG}';" />
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
                                         <span class="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded ${isClaveB ? 'bg-amber-950 text-amber-400 border border-amber-700/50' : 'bg-cyan-950 text-cyan-400 border border-cyan-700/50'}">${cleanSku}</span>
@@ -369,12 +398,12 @@
                             const cleanSku = rawSku.startsWith("A-") || rawSku.startsWith("B-") ? rawSku : "A-" + rawSku;
                             const name = item.nombre || item.n || "Artículo VECTEC";
                             const price = parseFloat(item.precio || item.p || 0);
-                            const img = item.imagen || item.img || "assets/img/placeholders/acc_placeholder.jpg";
+                            const img = resolveVectecAssetUrl(item.imagen || item.img || "assets/img/placeholders/acc_placeholder.jpg");
                             const discount = 0;
 
                             return `
                                 <div class="p-3 hover:bg-slate-800/80 transition flex items-center gap-3 group cursor-pointer" onclick="handleSearchResultClick('${cleanSku}')">
-                                    <img src="${img}" alt="${escapeHtml(name)}" class="w-11 h-11 object-contain bg-slate-950 rounded-lg p-1 shrink-0 border border-amber-500/30" onerror="this.onerror=null; this.src='assets/img/placeholders/acc_placeholder.jpg';" />
+                                    <img src="${img}" alt="${escapeHtml(name)}" class="w-11 h-11 object-contain bg-slate-950 rounded-lg p-1 shrink-0 border border-amber-500/30" onerror="this.onerror=null; this.src='${DEFAULT_PLACEHOLDER_IMG}';" />
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center gap-2 mb-0.5">
                                             <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Precio Directo</span>
@@ -500,6 +529,8 @@
         const resultsEl = document.getElementById(resultsId);
 
         if (!inputEl || !resultsEl) return;
+        if (inputEl.dataset.vectecSearchBound === "1") return;
+        inputEl.dataset.vectecSearchBound = "1";
 
         let debounceTimer = null;
         inputEl.addEventListener("input", (e) => {
@@ -511,7 +542,8 @@
                 resultsEl.innerHTML = "";
                 return;
             }
-            debounceTimer = setTimeout(() => {
+            debounceTimer = setTimeout(async () => {
+                if (!isCatalogLoaded) await loadSearchIndexes();
                 renderSearchResults(val, resultsEl);
             }, 25); // Debounce de 25ms para respuesta <15ms
         });
@@ -524,7 +556,8 @@
         });
 
         // Mostrar de nuevo al re-enfocar si hay texto
-        inputEl.addEventListener("focus", () => {
+        inputEl.addEventListener("focus", async () => {
+            if (!isCatalogLoaded) await loadSearchIndexes();
             if (inputEl.value.trim().length >= 1) {
                 renderSearchResults(inputEl.value, resultsEl);
             }
@@ -533,22 +566,22 @@
 
     // Auto-inicialización en carga si existen los elementos estándar del DOM
     document.addEventListener("DOMContentLoaded", () => {
+        window.VECTEC_INSTANT_SEARCH_ACTIVE = true;
         if (document.getElementById("boutiqueSearchInput") && document.getElementById("boutique-autocomplete-box")) {
             window.initSharedInstantSearch({
                 inputId: "boutiqueSearchInput",
                 resultsId: "boutique-autocomplete-box"
+            });
+        } else if (document.getElementById("boutiqueSearchInput") && document.getElementById("master-autocomplete-box")) {
+            window.initSharedInstantSearch({
+                inputId: "boutiqueSearchInput",
+                resultsId: "master-autocomplete-box"
             });
         }
         if (document.getElementById("main-search-input") && document.getElementById("search-results-dropdown")) {
             window.initSharedInstantSearch({
                 inputId: "main-search-input",
                 resultsId: "search-results-dropdown"
-            });
-        }
-        if (document.getElementById("boutiqueSearchInput") && document.getElementById("master-autocomplete-box")) {
-            window.initSharedInstantSearch({
-                inputId: "boutiqueSearchInput",
-                resultsId: "master-autocomplete-box"
             });
         }
     });
