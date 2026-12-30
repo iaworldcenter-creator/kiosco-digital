@@ -278,9 +278,11 @@
             };
 
             const searchSources = [
+                window.searchCatalog,
+                window.VectecSearchCatalog,
                 window.CT_CATALOG_DATA,
                 window.CT_CATALOG_DATA_INITIAL,
-                window.searchCatalog,
+                window._lastWorkerItems,
                 window.inventory,
                 window.masterItems,
                 window.boutiqueProducts,
@@ -300,12 +302,15 @@
                 }
             }
 
+            if (!item && window.VectecSearchEngine && typeof window.VectecSearchEngine.findBySku === "function") {
+                item = window.VectecSearchEngine.findBySku(rawSku);
+            }
             if (!item && window.VectecSearchEngine && typeof window.VectecSearchEngine.search === "function") {
                 const searchHits = window.VectecSearchEngine.search(cleanRaw, 1);
                 if (searchHits && searchHits.length > 0) item = searchHits[0];
             }
 
-            // Si aún no está en memoria, buscar asíncronamente en el catálogo local probando rutas relativas
+            // Si aún no está en memoria, consultar primero el índice ligero (6.8 MB) antes de recurrir al compacto pesado
             if (!item) {
                 const tryFetchJson = async (filename) => {
                     const paths = [
@@ -327,12 +332,15 @@
                     return null;
                 };
 
-                const compData = await tryFetchJson("catalogo_maestro_compact.json");
-                if (compData) item = compData.find(normMatch);
+                const invData = await tryFetchJson("inventario_maestro_buscador.json");
+                if (invData) {
+                    window.searchCatalog = invData;
+                    item = invData.find(normMatch);
+                }
 
                 if (!item) {
-                    const invData = await tryFetchJson("inventario_maestro_buscador.json");
-                    if (invData) item = invData.find(normMatch);
+                    const compData = await tryFetchJson("catalogo_maestro_compact.json");
+                    if (compData) item = compData.find(normMatch);
                 }
             }
         }
@@ -359,7 +367,8 @@
         const name = item.nombre || item.name || item.n || item.title || "Artículo VECTEC";
         const cat = item.categoria || item.c || item.cat || "accesorios_perifericos";
         const brand = item.marca || item.m || item.brand || "VECTEC";
-        const desc = item.descripcion || item.d_desc || item.d || item.desc || "";
+        const rawTextDesc = item.descripcion || item.d_desc || (typeof item.d === "string" ? item.d : "") || item.desc || "";
+        const desc = rawTextDesc;
         const price = parseFloat(item.precio || item.p || item.price || 0);
         const originalPrice = price;
         const wholesalePrice = price;
@@ -367,6 +376,35 @@
         const stockQty = parseInt(item.stk !== undefined ? item.stk : (item.stock !== undefined ? item.stock : 1));
         const isAgotado = stockQty === 0 || item.disponible === false || item.d === 0 || item.a === 1 || 
                           item.estado_comercial === "bajo_pedido" || item.est_com === "bajo_pedido";
+
+        // Colección de productos disponibles del mismo departamento para mostrar debajo de la descripción
+        const relatedPoolSources = [
+            window.searchCatalog,
+            window.CT_CATALOG_DATA,
+            window._lastWorkerItems,
+            window.CT_CATALOG_DATA_INITIAL,
+            window.boutiqueProducts
+        ];
+        const relatedMap = new Map();
+        for (const src of relatedPoolSources) {
+            if (!Array.isArray(src)) continue;
+            for (const cand of src) {
+                if (!cand) continue;
+                const candCat = cand.categoria || cand.c || cand.cat || "";
+                const candSku = String(cand.sku || cand.s || cand.id || "").trim();
+                const candClean = candSku.replace(/^[AB]-/, "");
+                const candStk = parseInt(cand.stk !== undefined ? cand.stk : (cand.stock !== undefined ? cand.stock : 1));
+                const candAvail = candStk > 0 && cand.disponible !== false && cand.d !== 0 && cand.a !== 1 && cand.est_com !== "bajo_pedido";
+                if (candCat === cat && candClean !== baseSku && candAvail && !relatedMap.has(candClean)) {
+                    relatedMap.set(candClean, cand);
+                }
+            }
+        }
+        const totalDeptAvailable = relatedMap.size;
+        const relatedAvailableList = Array.from(relatedMap.values()).slice(0, 16);
+        const catTitleClean = (window.PC_DEPARTAMENTOS && Array.isArray(window.PC_DEPARTAMENTOS))
+            ? ((window.PC_DEPARTAMENTOS.find(d => d.id === cat) || {}).name || cat.replace(/_/g, " "))
+            : cat.replace(/_/g, " ");
         
         const fichaUrl = item.ficha_tecnica_url || item.ficha_url || "";
 
@@ -553,7 +591,7 @@
                         <h4 class="text-xs font-bold font-mono text-cyan-300 flex items-center gap-1.5 uppercase">
                             <i class="fa-solid fa-file-lines"></i> Descripción Técnica Completa:
                         </h4>
-                        <p class="whitespace-pre-line text-xs text-slate-300 leading-relaxed font-sans">
+                        <p id="modal-full-desc-text" class="whitespace-pre-line text-xs text-slate-300 leading-relaxed font-sans">
                             ${escapeHtml(desc || (name + ". Producto original garantizado por VECTEC con respaldo técnico integral en mostrador central de Guadalajara."))}
                         </p>
                         ${fichaUrl ? `
@@ -609,7 +647,8 @@
                             <button 
                                 type="button" 
                                 onclick="const q = parseInt(document.getElementById('vectecModalQtyInput')?.value)||1; window.modalAddToCart('${cleanSku}', q);" 
-                                class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-mono text-xs font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer uppercase tracking-wider min-h-[44px]"
+                                style="background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #020617;"
+                                class="w-full font-mono text-xs font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer uppercase tracking-wider min-h-[44px]"
                             >
                                 <i class="fa-solid fa-cart-plus text-sm"></i>
                                 <span>Agregar al carrito</span>
@@ -618,7 +657,8 @@
                             <button 
                                 type="button" 
                                 onclick="const q = parseInt(document.getElementById('vectecModalQtyInput')?.value)||1; window.modalBuyNow('${cleanSku}', q);" 
-                                class="w-full bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-mono text-xs font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer uppercase tracking-wider min-h-[44px]"
+                                style="background: linear-gradient(90deg, #06b6d4, #2563eb); color: #ffffff;"
+                                class="w-full font-mono text-xs font-black py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer uppercase tracking-wider min-h-[44px]"
                             >
                                 <i class="fa-solid fa-bolt text-sm"></i>
                                 <span>Comprar ahora</span>
@@ -684,9 +724,64 @@
                     </button>
                 </div>
             </div>
+
+            ${relatedAvailableList.length > 0 ? `
+                <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-cyan-400"></i>
+                                <span>Más disponibles en ${escapeHtml(catTitleClean)}</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-400 font-mono">Mostrando ${relatedAvailableList.length} de ${totalDeptAvailable} artículos disponibles para entrega inmediata</p>
+                        </div>
+                        <button type="button" onclick="if(typeof window.selectCategoryFacet==='function'){window.selectCategoryFacet('${cat}');window.closeProductDetailModal();}else{window.location.href='https://iaworldcenter-creator.github.io/vectec/?dept=${encodeURIComponent(cat)}';}" style="background: linear-gradient(90deg, #06b6d4, #2563eb); color: #ffffff;" class="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer shrink-0 shadow">
+                            Ver todos en ${escapeHtml(catTitleClean)} (${totalDeptAvailable + 1}) →
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        ${relatedAvailableList.map(rel => {
+                            const rSkuRaw = String(rel.sku || rel.s || rel.id || "");
+                            const rClean = rSkuRaw.startsWith("A-") || rSkuRaw.startsWith("B-") ? rSkuRaw : ("A-" + rSkuRaw);
+                            const rBase = rClean.replace(/^[AB]-/, "");
+                            const rName = rel.nombre || rel.n || "Artículo VECTEC";
+                            const rPrice = parseFloat(rel.precio || rel.p || 0);
+                            const rImg = resolveModalAsset(rel.imagen || rel.img || (rel.k && rel.k[0]) || `assets/img/${rBase}.webp`);
+                            return `
+                                <div class="bg-slate-950/90 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-3 flex flex-col justify-between gap-2 transition">
+                                    <div onclick="window.openProductDetailModal('${rClean}'); const mc=document.getElementById('${MODAL_CONTENT_ID}'); if(mc) mc.scrollTop=0;" class="cursor-pointer space-y-2">
+                                        <div class="h-28 bg-slate-900 rounded-xl p-2 flex items-center justify-center overflow-hidden">
+                                            <img src="${rImg}" alt="${escapeHtml(rName)}" loading="lazy" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='${modalPlaceholderImg}';" />
+                                        </div>
+                                        <span class="text-[10px] font-mono text-cyan-400 font-bold block">${rClean}</span>
+                                        <h4 class="text-xs font-bold text-white line-clamp-2 leading-snug">${escapeHtml(rName)}</h4>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                                        <span class="text-xs font-mono font-black text-emerald-400">${formatPrice(rPrice)}</span>
+                                        <button type="button" onclick="window.openProductDetailModal('${rClean}'); const mc=document.getElementById('${MODAL_CONTENT_ID}'); if(mc) mc.scrollTop=0;" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-600 text-cyan-300 hover:text-white text-[10px] font-bold cursor-pointer transition">Ver</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            ` : ''}
         `;
 
         modal.classList.remove("hidden");
+        container.scrollTop = 0;
+
+        // Si el objeto vino sin texto completo (solo del índice buscador), hidratar la descripción larga de la partición del departamento (~40KB) sin bloquear apertura
+        if (!rawTextDesc && cat && window.location.pathname.toLowerCase().includes("/vectec/")) {
+            fetch(`data/departments/${cat}_p1.json`).then(r => r.ok ? r.json() : null).then(arr => {
+                if (!Array.isArray(arr)) return;
+                const full = arr.find(x => String(x.s || x.sku || "").replace(/^[AB]-/, "") === baseSku);
+                const fullDescEl = document.getElementById("modal-full-desc-text");
+                if (full && typeof full.d === "string" && full.d.length > 10 && fullDescEl) {
+                    fullDescEl.textContent = full.d;
+                }
+            }).catch(() => {});
+        }
     };
 
     window.closeProductDetailModal = function () {

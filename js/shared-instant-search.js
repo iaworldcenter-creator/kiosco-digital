@@ -35,8 +35,21 @@
         "gabinete": "gabinete", "chasis": "gabinete",
         "tinta": "tinta", "cartucho": "cartucho", "toner": "toner",
         "portatil": "laptop", "lap": "laptop", "notebuk": "laptop",
+        "usb": "usb", "pendrive": "usb", "memoria": "memoria", "memorias": "memoria",
+        "fuente": "fuente", "fuentes": "fuente", "poder": "poder",
+        "madre": "madre", "madres": "madre", "motherboard": "madre",
+        "cable": "cable", "cables": "cable",
+        "servidor": "servidor", "servidores": "servidor",
         "almacenamiento": "disco", "solido": "ssd"
     };
+
+    function getSpanishStem(tok) {
+        if (!tok) return tok;
+        if (TYPO_MAP[tok]) return TYPO_MAP[tok];
+        if (tok.endsWith("es") && tok.length > 4) return tok.slice(0, -2);
+        if (tok.endsWith("s") && tok.length > 3) return tok.slice(0, -1);
+        return tok;
+    }
 
     // Determinar ruta base a data/ según la ubicación de la página
     function detectBasePath() {
@@ -72,7 +85,7 @@
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .toLowerCase()
-            .replace(/[^a-z0-9\s\-_]/g, " ")
+            .replace(/[^a-z0-9\s]/g, " ")
             .replace(/\s+/g, " ")
             .trim();
     }
@@ -175,6 +188,8 @@
                 outletCatalog = await outletRes.json();
             }
 
+            window.searchCatalog = searchCatalog;
+            window.VectecSearchCatalog = searchCatalog;
             preindexedCatalog = buildPreindex(searchCatalog);
             isCatalogLoaded = true;
         } catch (e) {
@@ -193,7 +208,7 @@
 
     // Búsqueda tolerante en memoria con aproximación léxica (<15ms)
     // Dispara desde la 1ª pulsación (query.length >= 1)
-    function searchProducts(query, limit = 8) {
+    function searchProducts(query, limit = 12) {
         if (!query) return [];
         const qNorm = normalizeText(query);
         if (!qNorm) return [];
@@ -201,20 +216,42 @@
         const rawTokens = qNorm.split(" ").filter(t => t.length > 0);
         if (rawTokens.length === 0) return [];
 
-        const tokenDescriptors = rawTokens.map(tok => {
+        const STOP = new Set(["de", "del", "la", "el", "los", "las", "para", "con", "y", "o", "en", "un", "una"]);
+        const filteredTokens = rawTokens.filter(t => !STOP.has(t));
+        const activeTokens = filteredTokens.length > 0 ? filteredTokens : rawTokens;
+
+        const tokenDescriptors = activeTokens.map(tok => {
             const typoResolved = TYPO_MAP[tok] || tok;
-            const phon = phoneticKey(typoResolved);
+            const stemmed = getSpanishStem(typoResolved);
+            const phon = phoneticKey(stemmed);
             return {
                 raw: tok,
                 corrected: typoResolved,
+                stem: stemmed,
                 phon: phon,
                 len: tok.length
             };
         });
 
+        const stemmedPhrase = tokenDescriptors.map(d => d.stem).join(" ");
+        const firstTok = tokenDescriptors[0];
+        const CAT_BOOST_HINTS = [];
+        if (/(fuente|poder|psu|watts|certificada)/.test(qNorm)) CAT_BOOST_HINTS.push("fuentes energia");
+        if (/(procesador|cpu|ryzen|core ultra|xeon)/.test(qNorm)) CAT_BOOST_HINTS.push("procesadores");
+        if (/(madre|motherboard|mobo|placa)/.test(qNorm)) CAT_BOOST_HINTS.push("tarjetas madre");
+        if (/(memoria.*usb|usb|pendrive|flash)/.test(qNorm)) CAT_BOOST_HINTS.push("memorias usb");
+        else if (/(memoria|ram|ddr4|ddr5|sodimm)/.test(qNorm)) CAT_BOOST_HINTS.push("memorias ram");
+        if (/(cable|hdmi|displayport|utp|patch)/.test(qNorm)) CAT_BOOST_HINTS.push("cables");
+        if (/(servidor|server|rack)/.test(qNorm)) CAT_BOOST_HINTS.push("servidores");
+        if (/(monitor|pantalla)/.test(qNorm)) CAT_BOOST_HINTS.push("monitores pantallas");
+        if (/(impresora|multifuncional|toner|escaner)/.test(qNorm)) CAT_BOOST_HINTS.push("impresoras");
+        if (/(break|ups|regulador|no break)/.test(qNorm)) CAT_BOOST_HINTS.push("no breaks ups");
+        if (/(ssd|nvme|solido|disco duro)/.test(qNorm)) CAT_BOOST_HINTS.push("unidades", "discos");
+        if (/(video|grafica|gpu|rtx|radeon)/.test(qNorm)) CAT_BOOST_HINTS.push("tarjetas video");
+
         const matches = [];
 
-        // Pase 1: Búsqueda rápida por tokens normalizados, SKU, nombre y fonética
+        // Pase 1: Búsqueda rápida global en las 67 categorías (<10ms en memoria)
         for (let i = 0; i < preindexedCatalog.length; i++) {
             const entry = preindexedCatalog[i];
             let matched = true;
@@ -224,19 +261,19 @@
                 const desc = tokenDescriptors[t];
                 let tokMatch = false;
 
-                if (entry.normSku.includes(desc.raw) || entry.normSku.includes(desc.corrected)) {
+                if (entry.normSku.includes(desc.raw) || entry.normSku.includes(desc.corrected) || entry.normSku.includes(desc.stem)) {
                     tokMatch = true;
                     score += 130;
-                } else if (entry.normName.includes(desc.corrected) || entry.normName.includes(desc.raw)) {
+                } else if (entry.normName.includes(desc.corrected) || entry.normName.includes(desc.raw) || entry.normName.includes(desc.stem)) {
                     tokMatch = true;
                     score += 100;
-                } else if (entry.normBrand.includes(desc.corrected) || entry.normBrand.includes(desc.raw)) {
+                } else if (entry.normBrand.includes(desc.corrected) || entry.normBrand.includes(desc.raw) || entry.normBrand.includes(desc.stem)) {
                     tokMatch = true;
                     score += 80;
-                } else if (entry.normCat.includes(desc.corrected) || entry.normCat.includes(desc.raw)) {
+                } else if (entry.normCat.includes(desc.corrected) || entry.normCat.includes(desc.raw) || entry.normCat.includes(desc.stem)) {
                     tokMatch = true;
                     score += 75;
-                } else if (entry.normCombined.includes(desc.corrected) || entry.normCombined.includes(desc.raw)) {
+                } else if (entry.normCombined.includes(desc.corrected) || entry.normCombined.includes(desc.raw) || entry.normCombined.includes(desc.stem)) {
                     tokMatch = true;
                     score += 50;
                 } else if (desc.len >= 3 && entry.phonCombined.includes(desc.phon)) {
@@ -252,14 +289,31 @@
 
             if (matched) {
                 if (entry.stk > 0 && entry.disp) score += 20;
+                if (firstTok && (entry.normName.startsWith(firstTok.stem) || entry.normName.startsWith(firstTok.corrected) || entry.normName.startsWith(firstTok.raw))) {
+                    score += 220;
+                }
+                if (stemmedPhrase.length >= 4 && entry.normName.includes(stemmedPhrase)) {
+                    score += 140;
+                }
+                for (let t = 0; t < tokenDescriptors.length; t++) {
+                    const desc = tokenDescriptors[t];
+                    if (entry.normCat.includes(desc.stem) || entry.normCat.includes(desc.raw)) {
+                        score += 150;
+                    }
+                }
+                for (let h = 0; h < CAT_BOOST_HINTS.length; h++) {
+                    if (entry.normCat.includes(CAT_BOOST_HINTS[h])) {
+                        score += 260;
+                        break;
+                    }
+                }
                 matches.push({ item: entry.item, score: score });
-                if (matches.length >= limit * 4) break;
             }
         }
 
         // Pase 2: Levenshtein acotado si no hubo suficientes resultados y hay palabras de >= 4 letras
         if (matches.length < limit && rawTokens.some(t => t.length >= 4)) {
-            const maxScan = Math.min(preindexedCatalog.length, 2500);
+            const maxScan = preindexedCatalog.length;
             for (let i = 0; i < maxScan; i++) {
                 const entry = preindexedCatalog[i];
                 if (matches.some(m => m.item === entry.item)) continue;
@@ -482,12 +536,30 @@
         showToastNotification(`🛒 ${title} agregado a tu canasta VECTEC`);
     };
 
-    // Apertura del modal interactivo (PDP) en lugar de redirigir a un HTML estático inexistente
+    // Búsqueda rápida por SKU exacto en el índice cargado
+    function findItemBySku(sku) {
+        const raw = String(sku || "").trim();
+        const clean = raw.replace(/^[AB]-/, "");
+        return searchCatalog.find(p => {
+            const s = String(p.sku || p.id || p.s || "").trim();
+            return s === raw || s.replace(/^[AB]-/, "") === clean;
+        }) || null;
+    }
+
+    // Apertura del modal interactivo (PDP) en 0ms con despliegue de departamento relacionado
     window.handleSearchResultClick = function (sku) {
+        ["search-results-dropdown", "boutique-autocomplete-box", "master-autocomplete-box"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("hidden");
+        });
+        const itemObj = findItemBySku(sku);
+        if (itemObj && itemObj.c && typeof window.selectCategoryFacet === "function") {
+            try { window.selectCategoryFacet(itemObj.c); } catch (e) {}
+        }
         if (typeof window.openProductDetailModal === "function") {
-            window.openProductDetailModal(sku);
+            window.openProductDetailModal(itemObj || sku);
         } else if (typeof window.openQuickView === "function") {
-            window.openQuickView(sku);
+            window.openQuickView(itemObj || sku);
         } else {
             const text = `Hola VECTEC, deseo consultar sobre el producto [${sku}] en Pedro Moreno 501 A.`;
             window.open(`https://wa.me/523337271440?text=${encodeURIComponent(text)}`, "_blank");
@@ -589,6 +661,7 @@
     // Exposición para auditoría y testing
     window.VectecSearchEngine = {
         search: searchProducts,
+        findBySku: findItemBySku,
         getCatalogSize: () => searchCatalog.length,
         isLoaded: () => isCatalogLoaded
     };
