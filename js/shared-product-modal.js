@@ -361,8 +361,8 @@
         const brand = item.marca || item.m || item.brand || "VECTEC";
         const desc = item.descripcion || item.d_desc || item.d || item.desc || "";
         const price = parseFloat(item.precio || item.p || item.price || 0);
-        const originalPrice = parseFloat(item.precio_original || item.o || (price * 1.25));
-        const wholesalePrice = parseFloat(item.precio_mayoreo || item.y || (price * 0.90));
+        const originalPrice = price;
+        const wholesalePrice = price;
         
         const stockQty = parseInt(item.stk !== undefined ? item.stk : (item.stock !== undefined ? item.stock : 1));
         const isAgotado = stockQty === 0 || item.disponible === false || item.d === 0 || item.a === 1 || 
@@ -562,16 +562,8 @@
                     <!-- BLOQUE DE PRECIO COMERCIAL VECTEC -->
                     <div class="space-y-1 font-mono border-b border-slate-800 pb-3">
                         <div class="flex items-baseline justify-between">
-                            <span class="text-xs text-slate-400">Oferta VECTEC:</span>
+                            <span class="text-xs text-slate-400">Precio VECTEC:</span>
                             <span class="text-2xl font-black text-emerald-400">${formatPrice(price)}</span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
-                            <span>Precio Lista:</span>
-                            <span class="line-through text-slate-500">${formatPrice(originalPrice)}</span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs text-amber-300 pt-0.5 font-bold">
-                            <span>Mayoreo (+10 pzas):</span>
-                            <span>${formatPrice(wholesalePrice)}</span>
                         </div>
                         <span class="block text-[9.5px] text-slate-400 font-sans mt-1">IVA incluido • Facturamos tu compra</span>
                     </div>

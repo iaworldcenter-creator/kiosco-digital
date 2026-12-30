@@ -347,9 +347,8 @@
             return sum + (p * q);
         }, 0);
 
-        // Descuento de mayoreo aplicable si piezas totales >= 10 (10% adicional sobre precio de oferta)
-        const discountMayoreo = totalPieces >= 10 ? Math.round(subtotalBruto * 0.10 * 100) / 100 : 0;
-        const subtotal = Math.max(0, subtotalBruto - discountMayoreo);
+        const discountMayoreo = 0;
+        const subtotal = Math.max(0, subtotalBruto);
 
         const heavyData = detectHeavyOrVolumetricItems(items);
         const uberEstimate = estimateUberFlashRate(
@@ -895,7 +894,7 @@
         });
 
         const totalPieces = items.reduce((sum, i) => sum + (parseInt(i.quantity || i.qty || 1) || 1), 0);
-        const discountFactor = totalPieces >= 10 ? 0.90 : 1.0;
+        const discountFactor = 1.0;
 
         let subtotalBruto = 0;
         const itemsBreakdown = items.map((item) => {
@@ -921,8 +920,8 @@
             };
         });
 
-        const discountMayoreo = totalPieces >= 10 ? Math.round(subtotalBruto * 0.10 * 100) / 100 : 0;
-        const subtotal = Math.max(0, subtotalBruto - discountMayoreo);
+        const discountMayoreo = 0;
+        const subtotal = Math.max(0, subtotalBruto);
         const shippingCost = isPickup ? 0 : calc.cost;
         const grandTotal = subtotal + shippingCost;
         const orderId = "VT-" + Date.now().toString().slice(-6);

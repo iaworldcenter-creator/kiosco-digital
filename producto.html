@@ -207,7 +207,7 @@
         <a href="https://iaworldcenter-creator.github.io/ofertas-y-liquidaciones-/" class="px-2.5 py-1 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-red-500 text-red-300 text-xs font-bold flex items-center gap-1.5 shrink-0 transition"><i class="fa-solid fa-tags text-[11px]"></i> Liquidaciones</a>
         </div>
       <div class="shrink-0 flex items-center pl-1 border-l border-slate-800">
-        <button id="header-account-btn" onclick="toggleAccountModal()" aria-label="Mi Cuenta, Domicilio y Cashback" title="Mi Cuenta y Cashback" class="cursor-pointer active:scale-95 transition"></button>
+        <button id="header-account-btn" onclick="toggleAccountModal()" aria-label="Mi Cuenta y Domicilio" title="Mi Cuenta y Domicilio" class="cursor-pointer active:scale-95 transition"></button>
       </div>
     </div>
 
@@ -289,16 +289,12 @@
 
         <!-- Precios -->
         <div class="space-y-1 bg-slate-950 p-4 rounded-2xl border border-slate-800">
-          <div id="detail-orig-price-box" class="hidden flex items-center gap-2 text-xs font-mono">
-            <span class="text-slate-400">Precio habitual:</span>
-            <span id="detail-p-original" class="text-red-400 line-through font-bold"></span>
-          </div>
           <div class="flex items-baseline gap-2">
-            <span class="text-xs font-mono text-emerald-400 font-bold uppercase">Precio Especial:</span>
+            <span class="text-xs font-mono text-emerald-400 font-bold uppercase">Precio Directo:</span>
             <span id="detail-p-price" class="text-2xl sm:text-3xl font-black font-mono text-amber-400"></span>
             <span class="text-xs text-amber-300/80 font-mono">MXN</span>
           </div>
-          <span class="text-[10px] text-emerald-400 font-mono block">✓ 5% de Cashback acumulable con esta compra</span>
+          <span class="text-[10px] text-slate-300 font-mono block">IVA incluido • Precio neto directo sobre costo mayorista</span>
         </div>
 
         <!-- Descripción & Especificaciones -->
@@ -440,19 +436,19 @@
           </div>
         </div>
 
-        <!-- COLUMNA 3: AHORRO, CASHBACK Y DESPACHO LOCAL -->
+        <!-- COLUMNA 3: PRECIOS DIRECTOS Y DESPACHO LOCAL -->
         <div class="space-y-3">
           <h3 class="font-bold text-cyan-300 uppercase tracking-wider text-xs font-mono flex items-center gap-2">
-            <i class="fa-solid fa-coins text-emerald-400" aria-hidden="true"></i> Ahorro, Cashback & Despacho Local
+            <i class="fa-solid fa-truck-fast text-emerald-400" aria-hidden="true"></i> Precios Directos & Despacho Local
           </h3>
           <div class="space-y-2 text-slate-200 text-[11px] leading-relaxed">
             <div class="bg-slate-900/90 p-3 rounded-2xl border border-emerald-500/40 space-y-1">
               <div class="flex items-center gap-2 text-emerald-300 font-mono font-black text-xs">
-                <i class="fa-solid fa-piggy-bank text-amber-400" aria-hidden="true"></i>
-                <span>5% DE CASHBACK EN CADA COMPRA</span>
+                <i class="fa-solid fa-tags text-amber-400" aria-hidden="true"></i>
+                <span>PRECIOS DIRECTOS NETOS EN MXN</span>
               </div>
               <p class="text-[10.5px] text-slate-300">
-                Registra tu teléfono al ordenar para acumular saldo electrónico reutilizable en todas las boutiques.
+                Catálogo actualizado con precios netos sobre costo mayorista para ofrecer el mejor precio desde la primera pieza.
               </p>
             </div>
 
@@ -475,7 +471,7 @@
         <div class="bg-slate-900/60 border border-slate-800 p-3 rounded-xl max-w-5xl mx-auto space-y-1">
           <p class="text-amber-300 font-bold">
             <i class="fa-solid fa-calendar-check text-amber-400 mr-1" aria-hidden="true"></i>
-            Vigencia de Precios y Promociones: Precios de lista y promociones de apertura (-25%) válidos del 24 al 29 de Agosto de 2026.
+            Vigencia de Precios: Precios directos netos en MXN sujetos a actualización continua conforme a tipo de cambio y existencias.
           </p>
           <p class="text-slate-300">
             <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1" aria-hidden="true"></i>
@@ -512,17 +508,6 @@
     document.getElementById("detail-p-sku").innerText = `SKU: ${currentItem.sku} • Categoría: ${currentItem.categoria}`;
     document.getElementById("detail-p-price").innerText = `$${currentItem.precio.toLocaleString('es-MX', {minimumFractionDigits: 2})}`;
     document.getElementById("detail-p-desc").innerText = currentItem.desc;
-
-    if (currentItem.original && currentItem.original > currentItem.precio) {
-      const origBox = document.getElementById("detail-orig-price-box");
-      origBox.classList.remove("hidden");
-      document.getElementById("detail-p-original").innerText = `$${currentItem.original.toLocaleString('es-MX', {minimumFractionDigits: 2})} MXN`;
-
-      const discBadge = document.getElementById("detail-discount-badge");
-      const pct = Math.round((1 - (currentItem.precio / currentItem.original)) * 100);
-      discBadge.innerText = `-${pct}% Ahorro`;
-      discBadge.classList.remove("hidden");
-    }
 
     // Generar 4 miniaturas
     const thumbs = document.getElementById("thumbnails-container");

@@ -306,7 +306,7 @@
                         const isAgotado = item.d === 0 || item.stk === 0 || item.disponible === false || item.est_com === "bajo_pedido" || item.estado_comercial === "bajo_pedido";
                         const img = item.img || item.imagen || (isClaveB ? `assets/img/B-${cleanSku.replace(/^B-/, '')}.webp` : `assets/img/${cleanSku.replace(/^A-/, '')}.webp`);
                         const price = parseFloat(item.p || item.precio || item.price || 0);
-                        const origPrice = parseFloat(item.o || item.precio_original || (price * 1.25));
+                        const origPrice = price;
 
                         return `
                             <div class="p-3 hover:bg-slate-800/90 transition flex items-center gap-3 group cursor-pointer" onclick="handleSearchResultClick('${cleanSku}')">
@@ -323,7 +323,6 @@
                                     <h4 class="text-xs sm:text-sm font-semibold text-white truncate group-hover:text-cyan-300 transition">${escapeHtml(item.n || item.nombre)}</h4>
                                     <div class="flex items-center gap-2 mt-1 text-xs">
                                         <span class="font-mono font-black text-emerald-400">$${price.toLocaleString('es-MX', { minimumFractionDigits: 2 })} MXN</span>
-                                        ${origPrice > price ? `<span class="font-mono text-[10px] text-slate-400 line-through">$${origPrice.toLocaleString('es-MX')}</span>` : ''}
                                     </div>
                                 </div>
                                 <button type="button" onclick="event.stopPropagation(); quickAddFromSearch('${cleanSku}', '${escapeJs(item.n || item.nombre)}', ${price}, '${img}')" class="shrink-0 px-3 py-1.5 ${isAgotado ? 'bg-amber-600/40 hover:bg-amber-600 text-amber-200 border border-amber-500/40' : 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white'} rounded-lg text-xs font-bold shadow-md transition flex items-center gap-1.5" title="${isAgotado ? 'Consultar Pedido Especial' : 'Agregar a Canasta'}">
@@ -371,14 +370,14 @@
                             const name = item.nombre || item.n || "Artículo VECTEC";
                             const price = parseFloat(item.precio || item.p || 0);
                             const img = item.imagen || item.img || "assets/img/placeholders/acc_placeholder.jpg";
-                            const discount = item.descuento_pct || 15;
+                            const discount = 0;
 
                             return `
                                 <div class="p-3 hover:bg-slate-800/80 transition flex items-center gap-3 group cursor-pointer" onclick="handleSearchResultClick('${cleanSku}')">
                                     <img src="${img}" alt="${escapeHtml(name)}" class="w-11 h-11 object-contain bg-slate-950 rounded-lg p-1 shrink-0 border border-amber-500/30" onerror="this.onerror=null; this.src='assets/img/placeholders/acc_placeholder.jpg';" />
                                     <div class="flex-1 min-w-0">
                                         <div class="flex items-center gap-2 mb-0.5">
-                                            <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">${discount}% OFF</span>
+                                            <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Precio Directo</span>
                                             <span class="text-[10px] font-mono text-slate-400">${cleanSku}</span>
                                         </div>
                                         <h4 class="text-xs font-semibold text-white truncate group-hover:text-amber-300 transition">${escapeHtml(name)}</h4>
